@@ -44,7 +44,7 @@ const About = () => {
       variants ={fadeIn("", "", 0.1, 1)}
       className='mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]'
       >
-        I'm a skilled software developer with experience in TypeScript, JavaScript, React, Redux, Node.js, Express, MongoDB, PostgreSQL, HTML, CSS, and more. I'm passionate about building software that is scalable, maintainable, and efficient. I'm a quick learner and I'm always looking to expand my skillset.
+        I'm an AI-empowered CTO and full-stack developer with 3+ years of experience building scalable web and mobile applications using MERN stack, React Native, and AWS. I leverage AI tools (GitHub Copilot, ChatGPT, Claude) to accelerate development by 200%, engineering microservices handling 50k+ monthly requests, and optimizing database performance reducing API response time by 30%. I'm passionate about building intelligent software that is scalable, maintainable, and efficient.
       </motion.p>
 
       <div className='mt-20 flex flex-wrap gap-10'>

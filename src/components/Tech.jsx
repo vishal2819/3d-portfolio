@@ -1,21 +1,21 @@
-import { BallCanvas } from "./canvas"
-import { SectionWrapper } from "../hoc"
-import {technologies} from '../constants/index'
+import React from 'react';
+import { SectionWrapper } from '../hoc';
+import { technologies } from '../constants';
+import SimpleTechIcon from './SimpleTechIcon';
 
 const Tech = () => {
   return (
     <div className="flex flex-row flex-wrap justify-center gap-10">
-    {
-      technologies.map((technology) =>(
-        <div 
-        key = {technology.name}
-        className = "w-28 h-28">
-          <BallCanvas icon ={technology.icon} />
-        </div>
-      ) )
-    }
+      {technologies.map((technology, index) => (
+        <SimpleTechIcon
+          key={technology.name}
+          icon={technology.icon}
+          name={technology.name}
+          index={index}
+        />
+      ))}
     </div>
-  )
-}
+  );
+};
 
-export default Tech
+export default SectionWrapper(Tech, "");
