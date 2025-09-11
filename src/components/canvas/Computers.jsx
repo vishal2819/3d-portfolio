@@ -4,7 +4,6 @@ import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
 import  { Suspense, useEffect, useState } from "react";
 
 import { Canvas } from "@react-three/fiber";
-import CanvasLoader from "../Loader";
 import { extend } from '@react-three/fiber'
 
 // eslint-disable-next-line react/prop-types
@@ -65,7 +64,7 @@ const ComputersCanvas = () => {
       camera={{ position: [20, 3, 5], fov: 25 }}
       gl={{ preserveDrawingBuffer: true }}
     >
-      <Suspense fallback={<CanvasLoader />}>
+      <Suspense fallback={null}>
         <OrbitControls
           enableZoom={false}
           maxPolarAngle={Math.PI / 2}
