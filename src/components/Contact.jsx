@@ -72,6 +72,24 @@ const Contact = () => {
             Download Resume
           </a>
         </div>
+        <p className="text-secondary text-sm leading-relaxed">
+          Based in Bhilai, Chhattisgarh and collaborating globally on AI cloud, database, and agentic model initiatives.
+          I partner with CTOs, founders, and talent teams to design scalable data platforms, automate workflows, and ship production-ready copilots.
+        </p>
+        <ul className="mt-4 space-y-2 text-white/80 text-sm" aria-label="AI cloud consulting services">
+          <li className="flex items-start gap-2">
+            <span className="mt-1 h-2 w-2 rounded-full bg-[#915eff]" />
+            AI cloud roadmaps across AWS, Azure, and GCP with secure data engineering.
+          </li>
+          <li className="flex items-start gap-2">
+            <span className="mt-1 h-2 w-2 rounded-full bg-[#915eff]" />
+            Agentic app development using RAG pipelines, vector databases, and workflow orchestration.
+          </li>
+          <li className="flex items-start gap-2">
+            <span className="mt-1 h-2 w-2 rounded-full bg-[#915eff]" />
+            Fractional CTO engagements for startups needing AI-driven product leadership.
+          </li>
+        </ul>
         <form
           ref={formRef}
           onSubmit={handleSubmit}

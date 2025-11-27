@@ -4,6 +4,12 @@ import { styles } from "../styles";
 import { RESUME_URL } from "../utils/constants";
 import TypingAnimation from "./TypingAnimation";
 
+const heroFocusAreas = [
+  "Agentic AI copilots for product teams",
+  "Cloud + database engineering across AWS, Azure, Supabase",
+  "Bhilai, Chhattisgarh based CTO for remote-first startups"
+];
+
 const Hero = () => {
   return (
     <section className="relative w-full h-screen mx-auto bg-gradient-to-br from-primary via-black-100 to-black-200">
@@ -55,8 +61,22 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 1.2 }}
           >
-            Specializing in AI-powered web applications, mobile apps, and scalable platforms.
+            Bhilai (Chhattisgarh) based AI cloud developer delivering generative apps, agentic models, and database-driven platforms for venture-backed teams across India, APAC, and remote US startups.
           </motion.p>
+          <motion.ul
+            className="mt-4 grid gap-2 text-[14px] text-white-100"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 1.4 }}
+            aria-label="Core AI cloud skills and focus areas"
+          >
+            {heroFocusAreas.map((item) => (
+              <li key={item} className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-[#915eff]" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </motion.ul>
           <motion.div 
             className="mt-6 flex flex-col sm:flex-row gap-4 w-full sm:w-auto"
             initial={{ opacity: 0, y: 20 }}

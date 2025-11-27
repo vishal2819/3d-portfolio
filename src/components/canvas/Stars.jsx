@@ -2,43 +2,35 @@ import * as random from "maath/random/dist/maath-random.esm";
 
 import { Canvas, useFrame } from "@react-three/fiber";
 import { PointMaterial, Points, Preload } from "@react-three/drei";
-import { Suspense, useRef, useState, useEffect } from "react";
+import { Suspense, useRef, useMemo, useEffect } from "react";
+import { useDeviceProfile } from "../../hooks/useDeviceProfile";
 
 const Stars = (props) => {
   const ref = useRef();
-  const [sphere] = useState(() => {
+  const { isMobile, prefersReducedMotion } = useDeviceProfile();
+
+  const pointCount = prefersReducedMotion ? 0 : (isMobile ? 1200 : 2400);
+
+  const sphere = useMemo(() => {
+    if (!pointCount) return null;
+    const buffer = new Float32Array(pointCount * 3);
     try {
-      const positions = random.inSphere(new Float32Array(2000), { radius: 1.2 });
-      // Validate positions to prevent NaN values
-      for (let i = 0; i < positions.length; i++) {
-        if (isNaN(positions[i]) || !isFinite(positions[i])) {
-          positions[i] = 0;
-        }
-      }
-      
-      // Additional validation: ensure all values are finite
-      const validPositions = positions.filter((val, index) => {
-        if (isNaN(val) || !isFinite(val)) {
-          console.warn(`Invalid position at index ${index}: ${val}`);
-          return false;
-        }
-        return true;
-      });
-      
-      // If we have too many invalid positions, regenerate
-      if (validPositions.length < positions.length * 0.8) {
-        console.warn('Too many invalid positions, regenerating...');
-        return new Float32Array(2000 * 3).fill(0);
-      }
-      
-      return positions;
+      random.inSphere(buffer, { radius: isMobile ? 1.1 : 1.25 });
     } catch (error) {
       console.warn('Error generating star positions:', error);
-      return new Float32Array(2000 * 3).fill(0);
+      buffer.fill(0);
     }
-  });
+
+    for (let i = 0; i < buffer.length; i++) {
+      const value = buffer[i];
+      buffer[i] = Number.isFinite(value) ? value : 0;
+    }
+
+    return buffer;
+  }, [isMobile, pointCount]);
 
   useFrame((state, delta) => {
+    if (prefersReducedMotion || !ref.current) return;
     if (ref.current) {
       ref.current.rotation.x -= delta / 10;
       ref.current.rotation.y -= delta / 15;
@@ -54,13 +46,17 @@ const Stars = (props) => {
     };
   }, []);
 
+  if (!sphere) {
+    return null;
+  }
+
   return (
     <group rotation={[0, 0, Math.PI / 4]}>
-      <Points ref={ref} positions={sphere} stride={3} frustumCulled {...props}>
+      <Points ref={ref} positions={sphere} stride={3} frustumCulled={false} {...props}>
         <PointMaterial
           transparent
           color='#f272c8'
-          size={0.002}
+          size={isMobile ? 0.0018 : 0.0022}
           sizeAttenuation={true}
           depthWrite={false}
         />
@@ -71,6 +67,7 @@ const Stars = (props) => {
 
 const StarsCanvas = () => {
   const canvasRef = useRef();
+  const { isMobile, prefersReducedMotion } = useDeviceProfile();
 
   useEffect(() => {
     // Handle WebGL context loss
@@ -103,15 +100,16 @@ const StarsCanvas = () => {
   }, []);
 
   return (
-    <div ref={canvasRef} className='w-full h-auto absolute inset-0 z-[-1]'>
+    <div ref={canvasRef} className='w-full h-auto absolute inset-0 z-[-1] pointer-events-none'>
       <Canvas 
-        camera={{ position: [0, 0, 1] }}
+        camera={{ position: [0, 0, 1], fov: prefersReducedMotion ? 45 : 35 }}
         gl={{ 
-          antialias: false,
+          antialias: !isMobile,
           alpha: true,
-          powerPreference: "high-performance"
+          powerPreference: prefersReducedMotion ? "low-power" : "high-performance"
         }}
-        dpr={[1, 2]}
+        dpr={prefersReducedMotion ? [1, 1] : isMobile ? [1, 1.3] : [1, 2]}
+        frameloop={prefersReducedMotion ? 'demand' : 'always'}
       >
         <Suspense fallback={null}>
           <Stars />
