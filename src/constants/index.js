@@ -11,6 +11,8 @@ import {
   vishal_studio,
   web,
   yoom,
+  akulaLogo,
+  riverhouseLogo,
 } from '../assets/media';
 
 // Import local tech icons
@@ -136,7 +138,7 @@ const experiences = [
   {
     title: "Chief Technology Officer (CTO)",
     company_name: "Akula Quantum Imperial Private Limited",
-    icon: "https://img.icons8.com/color/344/artificial-intelligence.png",
+    icon: akulaLogo,
     iconBg: "#383E56",
     date: "April 2025 - Present",
     points: [
@@ -151,7 +153,7 @@ const experiences = [
   {
     title: "Backend Developer",
     company_name: "Riverhouse Technologies",
-    icon: "https://riverhousetechnologies.com/wp-content/uploads/2021/09/cropped-Riverhouse-Logo-Icon-Light-1.png",
+    icon: riverhouseLogo,
     iconBg: "#E6DEDD",
     date: "April 2024 - March 2025",
     points: [

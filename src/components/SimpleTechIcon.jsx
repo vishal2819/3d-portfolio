@@ -1,36 +1,46 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { motion } from 'motion/react';
+import { useDeviceProfile } from '../hooks/useDeviceProfile';
 
 const SimpleTechIcon = ({ icon, name, index }) => {
+  const { hoverCapable, prefersReducedMotion } = useDeviceProfile();
+  const enableHover = useMemo(() => hoverCapable && !prefersReducedMotion, [hoverCapable, prefersReducedMotion]);
+
+  const hoverMotion = enableHover
+    ? {
+        whileHover: {
+          scale: 1.08,
+          y: -8,
+          transition: { duration: 0.2 },
+        },
+        whileTap: { scale: 0.96 },
+      }
+    : { whileTap: { scale: 0.98 } };
+
   return (
     <motion.div
       className="w-28 h-28 flex flex-col items-center justify-center cursor-pointer"
       initial={{ opacity: 0, y: 50 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ 
-        duration: 0.5, 
+        duration: prefersReducedMotion ? 0.3 : 0.5, 
         delay: index * 0.1,
         ease: "easeOut"
       }}
-      whileHover={{ 
-        scale: 1.1,
-        y: -10,
-        transition: { duration: 0.2 }
-      }}
-      whileTap={{ scale: 0.95 }}
+      {...hoverMotion}
     >
       {/* Icon Circle */}
       <motion.div 
         className="w-20 h-20 bg-gradient-to-br from-[#915eff] to-[#7c4dff] rounded-full flex items-center justify-center shadow-lg mb-2"
-        whileHover={{ 
+        whileHover={enableHover ? { 
           boxShadow: "0 0 25px rgba(145, 94, 255, 0.5)",
           transition: { duration: 0.2 }
-        }}
+        } : undefined}
       >
         <img 
           src={icon} 
           alt={name}
-          className="w-10 h-10 object-contain filter brightness-0 invert"
+          className="w-10 h-10 object-contain"
           onError={(e) => {
             // If image fails, show initials
             e.target.style.display = 'none';

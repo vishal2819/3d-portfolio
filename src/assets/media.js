@@ -12,6 +12,7 @@ import javascript from "./tech/JavaScript.svg";
 import jobit from "./jobit.png";
 import logo from "/logo.svg";
 import menu from "./menu.svg";
+import akulaLogo from "./company/akula_logo.jpg";
 import meta from "./company/meta.png";
 import mobile from "./mobile.png";
 import mongodb from "./tech/mongodb.png";
@@ -19,6 +20,7 @@ import nodejs from "./tech/nodejs.png";
 import reactjs from "./tech/React.svg";
 import redux from "./tech/Redux.svg";
 import shopify from "./company/shopify.png";
+import riverhouseLogo from "./company/riverhouse_logo.svg";
 import simpact from "./company/simpact.jpg";
 import skillync from "./company/skillync.png";
 import starbucks from "./company/starbucks.png";
@@ -53,10 +55,12 @@ export {
   typescript,
   threejs,
   meta,
+  akulaLogo,
   simpact,
   vishal_studio,
   shopify,
   skillync,
+  riverhouseLogo,
   starbucks,
   carrent,
   yoom,

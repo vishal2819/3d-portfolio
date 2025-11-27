@@ -8,7 +8,7 @@ export const getBaseUrl = () => {
   
   // Fallback for server-side rendering or local development
   return process.env.NODE_ENV === 'production' 
-    ? 'https://3d-portfolio-vishal-ramteke.vercel.app'
+    ? 'https://vishalramteke.com/'
     : 'http://localhost:5173';
 };
 
