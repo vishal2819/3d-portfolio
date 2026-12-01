@@ -27,8 +27,15 @@ const Contact = () => {
     }
   };
 
+  const linkMeta = {
+    Email: { icon: <Mail className="h-4 w-4" />, label: 'Send email' },
+    Phone: { icon: <Phone className="h-4 w-4" />, label: 'Call phone' },
+    LinkedIn: { icon: <Link2 className="h-4 w-4" />, label: 'Open LinkedIn' },
+    GitHub: { icon: <GitFork className="h-4 w-4" />, label: 'Open GitHub' },
+  };
+
   return (
-    <section id="contact" className="py-section">
+    <section id="contact" className="relative py-section">
       <div className="max-w-4xl mx-auto px-4">
         <SectionHeading title="Contact" number="05" />
 
@@ -40,31 +47,32 @@ const Contact = () => {
             transition={{ duration: 0.6 }}
           >
             <h2 className="font-display font-bold text-display-md text-paper mb-6">
-              Let's build something together.
+              Let&apos;s build something together.
             </h2>
             <p className="text-text-secondary leading-relaxed mb-8">
               Based in Bhilai, Chhattisgarh. Open to contract work and full-time roles across India, APAC, and remote US teams.
             </p>
 
-            <div className="space-y-4 mb-8">
-              {contactLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target={link.href.startsWith('http') ? '_blank' : undefined}
-                  rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="flex items-center gap-3 group"
-                >
-                  <span className="w-8 h-8 rounded bg-border-subtle flex items-center justify-center text-accent group-hover:bg-accent/20 transition-colors">
-                    {link.label === 'Email' && <Mail className="h-4 w-4" />}
-                    {link.label === 'Phone' && <Phone className="h-4 w-4" />}
-                    {link.label === 'LinkedIn' && <Link2 className="h-4 w-4" />}
-                    {link.label === 'GitHub' && <GitFork className="h-4 w-4" />}
-                  </span>
-                  <span className="text-text-secondary group-hover:text-paper transition-colors">{link.value}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-text-muted ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
-                </a>
-              ))}
+            <div className="space-y-3 mb-8">
+              {contactLinks.map((link) => {
+                const meta = linkMeta[link.label];
+                return (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target={link.href.startsWith('http') ? '_blank' : undefined}
+                    rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    className="flex items-center gap-3 group p-2 -mx-2 rounded-lg hover:bg-white/5 transition-colors"
+                    aria-label={meta?.label}
+                  >
+                    <span className="w-8 h-8 rounded bg-border-subtle flex items-center justify-center text-accent group-hover:bg-accent/20 transition-colors flex-shrink-0">
+                      {meta?.icon}
+                    </span>
+                    <span className="text-text-secondary group-hover:text-paper transition-colors text-sm">{link.value}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-text-muted ml-auto opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
+                  </a>
+                );
+              })}
             </div>
 
             <a
@@ -84,7 +92,7 @@ const Contact = () => {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-5" noValidate>
               <div>
                 <label htmlFor="name" className="block font-mono text-xs uppercase tracking-widest text-text-muted mb-2">
                   Name
@@ -94,6 +102,7 @@ const Contact = () => {
                   id="name"
                   name="Name"
                   required
+                  autoComplete="name"
                   value={formState.name}
                   onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                   className="w-full bg-border-subtle/30 border border-border-strong rounded-lg px-4 py-3 text-paper placeholder-text-muted focus:border-accent focus:outline-none transition-colors min-h-[44px]"
@@ -109,6 +118,7 @@ const Contact = () => {
                   id="email"
                   name="Email"
                   required
+                  autoComplete="email"
                   value={formState.email}
                   onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                   className="w-full bg-border-subtle/30 border border-border-strong rounded-lg px-4 py-3 text-paper placeholder-text-muted focus:border-accent focus:outline-none transition-colors min-h-[44px]"
@@ -124,6 +134,7 @@ const Contact = () => {
                   name="Message"
                   rows={5}
                   required
+                  autoComplete="off"
                   value={formState.message}
                   onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                   className="w-full bg-border-subtle/30 border border-border-strong rounded-lg px-4 py-3 text-paper placeholder-text-muted focus:border-accent focus:outline-none transition-colors resize-none"

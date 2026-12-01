@@ -35,6 +35,11 @@ module.exports = {
         'body-sm': ['clamp(0.875rem, 0.9vw, 1rem)', { lineHeight: '1.5' }],
         'mono-xs': ['0.75rem', { lineHeight: '1.5' }],
       },
+      transitionDuration: {
+        fast: '150ms',
+        DEFAULT: '200ms',
+        slow: '300ms',
+      },
       spacing: {
         section: 'clamp(5rem, 10vw, 9rem)',
       },

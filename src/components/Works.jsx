@@ -17,12 +17,12 @@ const Works = () => {
           {projects.map((project) => (
             <motion.div
               key={project.id}
-              className="bg-elevated border border-border-subtle rounded-lg p-6 overflow-hidden"
+              className="bg-[#12121A] border border-border-subtle rounded-2xl p-6 overflow-hidden transition-colors duration-200 hover:border-border-default"
             >
               <motion.div
-                className="w-full h-48 bg-border-strong rounded-lg mb-4 flex items-center justify-center overflow-hidden"
+                className="w-full h-48 rounded-xl mb-4 flex items-center justify-center overflow-hidden"
               >
-                <img src={project.image} alt={project.name} className="w-full h-full object-cover" />
+                <img src={project.image} alt={project.name} className="w-full h-full object-cover" loading="lazy" />
               </motion.div>
               <motion.h3 className="text-lg font-bold text-text-primary mb-1">{project.name}</motion.h3>
               <motion.p className="text-xs font-mono text-text-secondary mb-3">{project.role}</motion.p>
