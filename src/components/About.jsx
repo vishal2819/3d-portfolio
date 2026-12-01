@@ -1,91 +1,44 @@
-/* eslint-disable react/no-unknown-property */
-/* eslint-disable react/no-unescaped-entities */
-import {Tilt} from 'react-tilt';
-import {motion} from 'framer-motion';
-
-import {styles} from '../styles';
-import {services} from '../constants';
-import {fadeIn, textVariant} from '../utils/motion';
-import { SectionWrapper } from '../hoc'; 
-
-const seoKeywords = [
-  "AI cloud engineering",
-  "Agentic model development",
-  "Vector + document databases",
-  "RAG pipelines",
-  "Scalable MERN platforms",
-  "AWS | Azure | GCP",
-  "Supabase & MongoDB Atlas",
-  "Bhilai Chhattisgarh tech talent",
-  "AI consulting for startups"
-];
-
-const ServiceCard = ({index, title, icon}) => {
- return (
-  <Tilt className ='xs:w-[250px] w-full'>
-    <motion.div
-    variants={fadeIn("right", "spring", 0.5 * index, .75)}
-    className='w-full green-pink-gradient p-[1px] rounded-[20px] shadow-card'>
-    <div
-    options= {{
-      max : 45,
-      scale: 1,
-      speed : 450
-    }}
-    className='bg-tertiary rounded-[20px] py-5 px-12 min-h-[280px] flex flex-col justify-evenly items-center'
-    >
-      <img src={icon} alt={title} className='w-16 h-16 object-contain' />
-      <h3 className='text-white text-[20px] font-bold text-center'>{title}</h3>
-    </div>
-    </motion.div>
-  </Tilt>
-  )
-
-}
+import { motion } from "motion/react";
+import { SectionHeading } from "./SectionHeading";
 
 const About = () => {
   return (
-    <>
-    <motion.div variants ={textVariant()}>
-    <p className={styles.sectionSubText}>Introduction</p>
-    <h2 className={styles.sectionHeadText}>Overview</h2>
-    </motion.div>
-
-      <motion.p 
-      variants ={fadeIn("", "", 0.1, 1)}
-      className='mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]'
-      >
-        I'm an AI-empowered CTO and full-stack developer from Bhilai, Chhattisgarh with 3+ years of experience building scalable MERN, React Native, and AWS solutions. My resume highlights hands-on delivery of AI cloud products, RAG pipelines, vector-search-ready databases, and agentic copilots that automate product operations for growth-stage startups. Leveraging GitHub Copilot, ChatGPT, and Claude, I accelerate shipping timelines by 200%, steward microservices serving 50k+ monthly requests, and keep latency low through DynamoDB, PostgreSQL, and Supabase optimizations.
-      </motion.p>
-
-      <motion.div
-        variants={fadeIn("", "", 0.2, 1)}
-        className='mt-8 rounded-2xl border border-white/10 bg-black-100/60 p-6 shadow-lg backdrop-blur'
-      >
-        <p className='text-white text-lg font-semibold mb-4'>Search-ready focus areas</p>
-        <p className='text-secondary text-sm mb-4'>Keywords recruiters and founders use for AI, cloud, and database roles in 2025.</p>
-        <div className='flex flex-wrap gap-3' role='list' aria-label='SEO keywords covering AI and cloud skills'>
-          {seoKeywords.map((keyword) => (
-            <span
-              key={keyword}
-              role='listitem'
-              className='rounded-full border border-[#915eff]/50 bg-[#915eff]/10 px-4 py-2 text-[13px] text-white'
-            >
-              {keyword}
-            </span>
+    <section id="about" className="py-section">
+      <div className="max-w-4xl mx-auto px-4 relative z-10">
+        <SectionHeading title="About" number="01" />
+        <motion.p
+          className="text-body-lg md:text-xl leading-relaxed text-text-secondary max-w-3xl"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
+          I'm Vishal Ramteke, a senior full-stack AI engineer with 5+ years of experience building production-grade systems. 
+          Based in Bhilai, Chhattisgarh, I specialize in backend architecture, cloud infrastructure on AWS, and integrating 
+          AI/ML capabilities into scalable products. My work spans monolith-to-microservices migrations, event-driven 
+          architectures with RabbitMQ and Kafka, and zero-downtime releases on Kubernetes.
+        </motion.p>
+        
+        <motion.div
+          className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+        >
+          {[
+            { label: "Years Experience", value: "5+" },
+            { label: "Monthly Requests", value: "50k+" },
+            { label: "Uptime", value: "99.9%" },
+            { label: "Active Users", value: "10k+" },
+          ].map((stat) => (
+            <div key={stat.label} className="border-l-2 border-accent pl-4">
+              <div className="text-display-md font-display font-bold text-paper">{stat.value}</div>
+              <div className="font-mono text-xs uppercase tracking-widest text-text-muted mt-1">{stat.label}</div>
+            </div>
           ))}
-        </div>
-      </motion.div>
-
-      <div className='mt-20 flex flex-wrap gap-10'>
-        {
-          services.map((service, index) => (
-            <ServiceCard key={service.title} index={index} {...service} /> 
-          ))
-        }
+        </motion.div>
       </div>
-    </>
-  )
-}
+    </section>
+  );
+};
 
-export default SectionWrapper(About, "about")
+export default About;

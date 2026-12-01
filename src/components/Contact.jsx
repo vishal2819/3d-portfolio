@@ -1,145 +1,159 @@
-import React, { useEffect, useRef, useState } from 'react'
-
-import CodingIllustrations from './CodingIllustrations';
-import { SectionWrapper } from '../hoc';
-import emailjs from '@emailjs/browser';
-import { motion } from 'framer-motion';
-import { slideIn } from '../utils/motion';
-import { styles } from '../styles';
-import { RESUME_URL } from '../utils/constants';
+import { motion } from "motion/react";
+import { useState } from 'react';
+import { ArrowUpRight, Mail, Phone, Link2, GitFork } from 'lucide-react';
+import { SectionHeading } from './SectionHeading';
+import { contactLinks, RESUME_URL } from '../constants';
 
 const Contact = () => {
-  const formRef = useRef();
-  const [form, setForm] = useState({
-    Name: '',
-    Email: '',
-    Message: '',
-  })
-
-  const [loading, setLoading] = useState(false);
-
-  const handleChange = (e) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value
-    })
-  }
+  const [formState, setFormState] = useState({ name: '', email: '', message: '' });
+  const [status, setStatus] = useState('idle'); // idle, sending, sent, error
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
+    setStatus('sending');
     try {
       const response = await fetch('https://script.google.com/macros/s/AKfycbxC-sKtBJWqhxtuGnV2fiX4pKedfCQ7tlviqwzmC135q6BG3JF_Pb1XwH8ESsHEQ2wb/exec', {
         method: 'POST',
-        body: new FormData(e.target), // Using FormData to collect form data
+        body: new FormData(e.target),
       });
-      
       if (response.ok) {
-        console.log('Email sent');
-        setForm({
-          Name: '',
-          Email: '',
-          Message: '',
-        });
+        setStatus('sent');
+        setFormState({ name: '', email: '', message: '' });
       } else {
-        const textResponse = await response.text(); // Parse response as text
-        console.log(textResponse); // Log the text response
+        setStatus('error');
       }
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setLoading(false);
+    } catch {
+      setStatus('error');
     }
   };
-  
+
+  const linkMeta = {
+    Email: { icon: <Mail className="h-4 w-4" />, label: 'Send email' },
+    Phone: { icon: <Phone className="h-4 w-4" />, label: 'Call phone' },
+    LinkedIn: { icon: <Link2 className="h-4 w-4" />, label: 'Open LinkedIn' },
+    GitHub: { icon: <GitFork className="h-4 w-4" />, label: 'Open GitHub' },
+  };
 
   return (
-    <div className='xl:mt-12 xl:flex-row flex-col-reverse flex gap-10 overflow-hidden'>
-      <motion.div variants={slideIn('left', "tween", 0.2, 1)} className="flex-[0.75] bg-black-100 p-8 rounded-2xl">
-        <p className={styles.sectionSubText}>Get in touch</p>
-        <h3 className={styles.sectionHeadText}>Contact.</h3>
-        <div className="mt-4 mb-6">
-          <a
-            href={RESUME_URL}
-            download="Vishal_Ramteke_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-[#915eff] hover:bg-[#7c4dff] text-white font-bold py-2 px-4 rounded-lg transition-colors duration-300"
-          >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-            Download Resume
-          </a>
-        </div>
-        <p className="text-secondary text-sm leading-relaxed">
-          Based in Bhilai, Chhattisgarh and collaborating globally on AI cloud, database, and agentic model initiatives.
-          I partner with CTOs, founders, and talent teams to design scalable data platforms, automate workflows, and ship production-ready copilots.
-        </p>
-        <ul className="mt-4 space-y-2 text-white/80 text-sm" aria-label="AI cloud consulting services">
-          <li className="flex items-start gap-2">
-            <span className="mt-1 h-2 w-2 rounded-full bg-[#915eff]" />
-            AI cloud roadmaps across AWS, Azure, and GCP with secure data engineering.
-          </li>
-          <li className="flex items-start gap-2">
-            <span className="mt-1 h-2 w-2 rounded-full bg-[#915eff]" />
-            Agentic app development using RAG pipelines, vector databases, and workflow orchestration.
-          </li>
-          <li className="flex items-start gap-2">
-            <span className="mt-1 h-2 w-2 rounded-full bg-[#915eff]" />
-            Fractional CTO engagements for startups needing AI-driven product leadership.
-          </li>
-        </ul>
-        <form
-          ref={formRef}
-          onSubmit={handleSubmit}
-          className='mt-12 flex flex-col gap-8'>
-          <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>Your Name</span>
-            <input
-              type="text"
-              name="Name"
-              value={form.Name}
-              onChange={handleChange}
-              placeholder="What's your good name?"
-              className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
-            />
-          </label>
-          <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>Your email</span>
-            <input
-              type="email"
-              name="Email"
-              value={form.Email}
-              onChange={handleChange}
-              placeholder="What's your web address?"
-              className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
-            />
-          </label>
-          <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>Your Message</span>
-            <textarea
-              rows="7"
-              name="Message"
-              value={form.Message}
-              onChange={handleChange}
-              placeholder="What do you want to say?"
-              className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
-            />
-          </label>
-          <button
-            type="submit"
-            className="bg-tertiary py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary"
-          >
-            {loading ? "Sending..." : "Send"}
-          </button>
-        </form>
-      </motion.div>
-      <motion.div variants={slideIn('right', "tween", 0.2, 1)} className="xl:flex-1 xl:h-auto md:h-[550px] h-[350px]">
-        <CodingIllustrations />
-      </motion.div>
-    </div>
-  )
-}
+    <section id="contact" className="relative py-section">
+      <div className="max-w-4xl mx-auto px-4">
+        <SectionHeading title="Contact" number="05" />
 
-export default SectionWrapper(Contact, "contact");
+        <div className="grid md:grid-cols-2 gap-12">
+          {/* Left: contact info */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <h2 className="font-display font-bold text-display-md text-paper mb-6">
+              Let&apos;s build something together.
+            </h2>
+            <p className="text-text-secondary leading-relaxed mb-8">
+              Based in Bhilai, Chhattisgarh. Open to contract work and full-time roles across India, APAC, and remote US teams.
+            </p>
+
+            <div className="space-y-3 mb-8">
+              {contactLinks.map((link) => {
+                const meta = linkMeta[link.label];
+                return (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target={link.href.startsWith('http') ? '_blank' : undefined}
+                    rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    className="flex items-center gap-3 group p-2 -mx-2 rounded-lg hover:bg-white/5 transition-colors"
+                    aria-label={meta?.label}
+                  >
+                    <span className="w-8 h-8 rounded bg-border-subtle flex items-center justify-center text-accent group-hover:bg-accent/20 transition-colors flex-shrink-0">
+                      {meta?.icon}
+                    </span>
+                    <span className="text-text-secondary group-hover:text-paper transition-colors text-sm">{link.value}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-text-muted ml-auto opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
+                  </a>
+                );
+              })}
+            </div>
+
+            <a
+              href={RESUME_URL}
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-ink font-bold rounded-lg hover:bg-accent-hover transition-colors min-h-[44px]"
+            >
+              Download Resume
+            </a>
+          </motion.div>
+
+          {/* Right: form */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+              <div>
+                <label htmlFor="name" className="block font-mono text-xs uppercase tracking-widest text-text-muted mb-2">
+                  Name
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="Name"
+                  required
+                  autoComplete="name"
+                  value={formState.name}
+                  onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+                  className="w-full bg-border-subtle/30 border border-border-strong rounded-lg px-4 py-3 text-paper placeholder-text-muted focus:border-accent focus:outline-none transition-colors min-h-[44px]"
+                  placeholder="Your name"
+                />
+              </div>
+              <div>
+                <label htmlFor="email" className="block font-mono text-xs uppercase tracking-widest text-text-muted mb-2">
+                  Email
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="Email"
+                  required
+                  autoComplete="email"
+                  value={formState.email}
+                  onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                  className="w-full bg-border-subtle/30 border border-border-strong rounded-lg px-4 py-3 text-paper placeholder-text-muted focus:border-accent focus:outline-none transition-colors min-h-[44px]"
+                  placeholder="you@example.com"
+                />
+              </div>
+              <div>
+                <label htmlFor="message" className="block font-mono text-xs uppercase tracking-widest text-text-muted mb-2">
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  name="Message"
+                  rows={5}
+                  required
+                  autoComplete="off"
+                  value={formState.message}
+                  onChange={(e) => setFormState({ ...formState, message: e.target.value })}
+                  className="w-full bg-border-subtle/30 border border-border-strong rounded-lg px-4 py-3 text-paper placeholder-text-muted focus:border-accent focus:outline-none transition-colors resize-none"
+                  placeholder="Tell me about your project..."
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={status === 'sending'}
+                className="w-full py-4 bg-accent text-ink font-bold rounded-lg hover:bg-accent-hover disabled:opacity-50 transition-colors min-h-[44px]"
+              >
+                {status === 'sending' ? 'Sending...' : status === 'sent' ? 'Sent!' : status === 'error' ? 'Error — try again' : 'Send Message'}
+              </button>
+            </form>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Contact;

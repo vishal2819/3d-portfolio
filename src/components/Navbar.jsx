@@ -1,84 +1,72 @@
-import { Link } from "react-router-dom";
-import close  from "../assets/close.svg";
-import logo  from "/logo.svg";
-import menu  from "../assets/menu.svg";
-import { navLinks } from "../constants";
-import { styles } from "../styles";
 import { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { Menu, X } from "lucide-react";
+import { navLinks } from "../constants";
+
+const scrollTo = (id) => {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+};
 
 const Navbar = () => {
-  const [active, setActive] = useState("");
-  const [toggle, setToggle] = useState(false);
-
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav
-      className={`${styles.paddingX} w-full flex items-center py-5 fixed top-0 z-20`}
-    >
-      <div className="w-full flex justify-between items-center max-w-7xl mx-auto">
-        <Link
-          to="/"
-          className="flex items-center gap-2"
-          onClick={() => {
-            setActive("");
-            window.scrollTo(0, 0);
-          }}
-        >
-          <img src={logo} alt="logo" className="w-9 h-9 object-contain" />
-          <p className="text-white text-[18px] font-bold cursor-pointer flex">
-            Vishal &nbsp; <span className="sm:block hidden">| Ramteke</span>
-          </p>
-        </Link>
-        <ul className="list-none hidden sm:flex flex-row gap-10">
-          {navLinks.map((link) => (
-            <li
-              key={link.id}
-              className={`${
-                active === link.title ? "text-white" : "text-secondary"
-              } hover:text-white text-[18px] font-medium cursor-pointer`}
-              onClick={() => setActive(link.title)}
-            >
-              <a href={`#${link.id}`}>{link.title}</a>
-            </li>
-          ))}
-        </ul>
+    <nav className="fixed top-0 left-0 w-full z-50 bg-[#0B0B13]/95 backdrop-blur-sm border-b border-[#2A2A3A]">
+      <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+        <a onClick={() => scrollTo("top")} className="font-display font-bold text-xl text-paper cursor-pointer select-none">
+          Vishal <span className="text-accent">Ramteke</span>
+        </a>
 
-        <div
-          className="sm:hidden
-          flex-1 justify-end items-center"
-        >
-          <img
-            src={toggle ? menu : close}
-            alt="menu"
-            className="w-[28] h-[28] object-contain cursor-pointer"
-            onClick={() => setToggle(!toggle)}
-          />
-          <div
-            className={`${
-              toggle ? "hidden" : "flex"
-            } p-6 black-gradient absolute top-20 right-0 mx-4 min-w-[140px] z-10 rounded-xl`}
-          >
-            <ul className="list-none flex justify-end items-start flex-col gap-4">
-              {navLinks.map((link) => (
-                <li
-                  key={link.id}
-                  className={`${
-                    active === link.title ? "text-white" : "text-secondary"
-                  }font-poppins font-medium text-[16px] cursor-pointer `}
-                  onClick={() => {
-                    setToggle(!toggle);
-                    setActive(link.title)
-                    }}
-                >
-                  <a href={`#${link.id}`}>{link.title}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
+        {/* Desktop nav */}
+        <div className="hidden md:flex items-center gap-8">
+          {navLinks.map((link) => (
+            <button
+              key={link.id}
+              onClick={() => scrollTo(link.id)}
+              className="font-mono text-xs uppercase tracking-widest text-text-muted hover:text-accent transition-colors duration-fast cursor-pointer"
+            >
+              {link.title}
+            </button>
+          ))}
         </div>
+
+        {/* Mobile menu button */}
+        <button
+          className="md:hidden p-2 text-paper"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label="Toggle menu"
+        >
+          {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
       </div>
+
+      {/* Mobile menu */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="md:hidden border-t border-border-subtle bg-[#0B0B13]"
+          >
+            <div className="flex flex-col px-4 py-4 gap-4">
+              {navLinks.map((link) => (
+                <button
+                  key={link.id}
+                  onClick={() => { scrollTo(link.id); setIsOpen(false); }}
+                  className="font-mono text-sm uppercase tracking-widest text-text-muted hover:text-accent transition-colors cursor-pointer text-left"
+                >
+                  {link.title}
+                </button>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 };
 
 export default Navbar;
+

@@ -1,130 +1,88 @@
-// import { ComputersCanvas } from "./canvas";
-import { motion } from "framer-motion";
-import { styles } from "../styles";
-import { RESUME_URL } from "../utils/constants";
-import TypingAnimation from "./TypingAnimation";
-
-const heroFocusAreas = [
-  "Agentic AI copilots for product teams",
-  "Cloud + database engineering across AWS, Azure, Supabase",
-  "Bhilai, Chhattisgarh based CTO for remote-first startups"
-];
+import { ArrowUpRight, Download } from "lucide-react";
+import { motion } from "motion/react";
+import { RESUME_URL } from "../constants";
 
 const Hero = () => {
   return (
-    <section className="relative w-full h-screen mx-auto bg-gradient-to-br from-primary via-black-100 to-black-200">
-      <div
-        className={`${styles.paddingX} absolute inset-0 top-[120px] max-w-7xl mx-auto flex flex-row items-start gap-5`}
-      >
-        <div className="flex flex-col justify-center     items-center mt-5">
-          <div className="w-5 h-5 rounded-full bg-[#915eff]" />
-          <div className="w-1 sm:h-80 h-40 violet-gradient" />
-        </div>
-        <div>
-          <motion.h1 
-            className={`${styles.heroHeadText} text-white`}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            Hi, I'm <span className="text-[#915eff]">Vishal</span>
-          </motion.h1>
-          
-          <div className={`${styles.heroSubText} mt-2 text-white-100 min-h-[80px] flex items-center`}>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.8 }}
-              className="flex flex-col sm:flex-row sm:items-center gap-2"
-            >
-              <span>I'm a</span>
-              <TypingAnimation
-                texts={[
-                  "Full Stack Developer",
-                  "CTO & Tech Leader", 
-                  "AI/ML Engineer",
-                  "React Native Developer",
-                  "Platform Engineer"
-                ]}
-                typingSpeed={80}
-                deletingSpeed={40}
-                pauseTime={2500}
-                className="text-[#915eff] font-bold"
-                cursorClassName="text-[#915eff]"
-              />
-            </motion.div>
-          </div>
-          
-          <motion.p 
-            className={`${styles.heroSubText} mt-4 text-white-100 text-sm opacity-90`}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.2 }}
-          >
-            Bhilai (Chhattisgarh) based AI cloud developer delivering generative apps, agentic models, and database-driven platforms for venture-backed teams across India, APAC, and remote US startups.
-          </motion.p>
-          <motion.ul
-            className="mt-4 grid gap-2 text-[14px] text-white-100"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.4 }}
-            aria-label="Core AI cloud skills and focus areas"
-          >
-            {heroFocusAreas.map((item) => (
-              <li key={item} className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-[#915eff]" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </motion.ul>
-          <motion.div 
-            className="mt-6 flex flex-col sm:flex-row gap-4 w-full sm:w-auto"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.6 }}
-          >
-            <a
-              href={RESUME_URL}
-              download="Vishal_Ramteke_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-[#915eff] hover:bg-[#7c4dff] text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300 flex items-center justify-center gap-2 w-full sm:w-auto"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-              Download Resume
-            </a>
-            <a
-              href="#contact"
-              className="border-2 border-[#915eff] text-[#915eff] hover:bg-[#915eff] hover:text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300 flex items-center justify-center w-full sm:w-auto"
-            >
-              Get In Touch
-            </a>
-          </motion.div>
-        </div>
+    <section id="top" className="min-h-screen flex flex-col justify-center pt-20 pb-24 relative overflow-hidden">
+      {/* Background decoration */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-20 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-64 h-64 bg-accent/5 rounded-full blur-3xl" />
       </div>
-      {/* <ComputersCanvas /> */}
 
-      <div className="absolute xs:bottom-10 bottom-32 w-full flex justify-center items-center">
-          <a href="#about">
-            <div className="w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2">
-              <motion.div
-              animate = 
-                {{
-                y : [0,24,0]
-                }}
-                transition = {{
-                  duration : 1.5,
-                  repeat : Infinity,
-                  repeatType : "loop",
-                }}
-                className = "w-3 h-3 rounded-full bg-secondary mb-1"
-               />
-            </div>
+      <div className="max-w-6xl mx-auto px-4 w-full relative z-10">
+        <motion.p
+          className="font-mono text-sm uppercase tracking-widest text-text-muted mb-6"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          Full-Stack Engineer · Bhilai · 5+ Years
+        </motion.p>
+
+        <motion.h1
+          className="font-display font-extrabold text-display-lg md:text-display-xl leading-tight tracking-tight text-paper mb-8"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.1 }}
+        >
+          Vishal <span className="text-accent">Ramteke</span>
+        </motion.h1>
+
+        <motion.p
+          className="text-body-lg md:text-xl text-text-secondary max-w-2xl leading-relaxed mb-12"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+        >
+          Senior Full-Stack Engineer specializing in cloud-native platforms, AI integration, and scalable systems. 
+          Building production-grade solutions with TypeScript, React, and Node.js.
+        </motion.p>
+
+        <motion.div
+          className="flex flex-wrap gap-4 mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+        >
+          <button
+            onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
+            className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-ink font-bold rounded-lg hover:bg-accent-hover transition-colors duration-fast min-h-[44px]"
+          >
+            View Work <ArrowUpRight className="h-4 w-4" />
+          </button>
+          <a
+            href={RESUME_URL}
+            download
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-8 py-4 border border-border-strong text-paper hover:border-accent hover:text-accent rounded-lg transition-colors duration-fast min-h-[44px]"
+          >
+            <Download className="h-4 w-4" /> Resume
           </a>
-        </div>
+        </motion.div>
 
+        {/* Stats strip */}
+        <motion.div
+          className="grid grid-cols-2 md:grid-cols-4 gap-0 border-t border-border-subtle"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+        >
+          {[
+            { label: "Years Exp", value: "5+" },
+            { label: "Users Served", value: "10k+" },
+            { label: "Requests/Month", value: "50k+" },
+            { label: "Uptime", value: "99.9%" },
+          ].map((stat, i) => (
+            <div key={i} className="border-r border-border-subtle last:border-r-0 px-6 py-4">
+              <div className="text-2xl font-display font-bold text-paper">{stat.value}</div>
+              <div className="font-mono text-xs uppercase tracking-widest text-text-muted mt-1">{stat.label}</div>
+            </div>
+          ))}
+        </motion.div>
+      </div>
     </section>
   );
 };

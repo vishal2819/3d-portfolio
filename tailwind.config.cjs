@@ -1,26 +1,47 @@
 /** @type {import('tailwindcss').Config} */
-// eslint-disable-next-line no-undef
 module.exports = {
-  content: ["./src/**/*.{js,jsx}"],
-  mode: "jit",
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
       colors: {
-        primary: "#050816",
-        secondary: "#aaa6c3",
-        tertiary: "#151030",
-        "black-100": "#100d25",
-        "black-200": "#090325",
-        "white-100": "#f3f3f3",
+        ink: '#0B0B13',
+        'ink-elevated': '#12121A',
+        paper: '#F4F1EA',
+        'paper-elevated': '#FFFFFF',
+        'text-primary': '#F4F1EA',
+        'text-secondary': '#9A989A',
+        'text-muted': '#6B696B',
+        accent: '#A8FF2E',
+        'accent-hover': '#94E629',
+        border: {
+          subtle: '#2A2A3A',
+          default: '#3A3A4A',
+          strong: '#4A4A5A',
+        },
+        primary: '#0B0B13',
+        secondary: '#9A989A',
+        tertiary: '#6B696B',
       },
-      boxShadow: {
-        card: "0px 35px 120px -15px #211e35",
+      fontFamily: {
+        display: ['Syne', 'sans-serif'],
+        body: ['Inter', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
       },
-      screens: {
-        xs: "450px",
+      fontSize: {
+        'display-lg': ['clamp(2.5rem, 5vw, 4.5rem)', { lineHeight: '1.1' }],
+        'display-md': ['clamp(2rem, 3.5vw, 3rem)', { lineHeight: '1.1' }],
+        'body-lg': ['clamp(1.125rem, 1.25vw, 1.25rem)', { lineHeight: '1.6' }],
+        body: ['clamp(1rem, 1vw, 1.125rem)', { lineHeight: '1.6' }],
+        'body-sm': ['clamp(0.875rem, 0.9vw, 1rem)', { lineHeight: '1.5' }],
+        'mono-xs': ['0.75rem', { lineHeight: '1.5' }],
       },
-      backgroundImage: {
-        "hero-pattern": "url('/src/assets/herobg.png')",
+      transitionDuration: {
+        fast: '150ms',
+        DEFAULT: '200ms',
+        slow: '300ms',
+      },
+      spacing: {
+        section: 'clamp(5rem, 10vw, 9rem)',
       },
     },
   },
