@@ -1,3 +1,5 @@
+/* eslint-disable react/no-unknown-property */
+/* eslint-disable no-unused-vars */
 import {OrbitControls, Preload, useGLTF} from '@react-three/drei';
 
 import { Canvas } from '@react-three/fiber'
@@ -33,8 +35,9 @@ const Earth = () => {
 
     // Cleanup on unmount
     return () => {
-      if (earthRef.current) {
-        earthRef.current.traverse((child) => {
+      const currentEarthRef = earthRef.current;
+      if (currentEarthRef) {
+        currentEarthRef.traverse((child) => {
           if (child.geometry) {
             child.geometry.dispose();
           }
@@ -86,8 +89,9 @@ const EarthCanvas = () => {
     }
 
     return () => {
-      if (canvasRef.current) {
-        const canvas = canvasRef.current.querySelector('canvas');
+      const currentCanvasRef = canvasRef.current;
+      if (currentCanvasRef) {
+        const canvas = currentCanvasRef.querySelector('canvas');
         if (canvas) {
           canvas.removeEventListener('webglcontextlost', handleContextLost);
           canvas.removeEventListener('webglcontextrestored', handleContextRestored);

@@ -9,7 +9,7 @@ import { projects } from '../constants';
 import { styles } from '../styles';
 import { useState } from 'react';
 
-const ProjectCard = ({ index, name, description, technologies, link, image, tags, source_code_link }) => {
+const ProjectCard = ({ index, name, description, image, tags, source_code_link }) => {
   const [showFullDescription, setShowFullDescription] = useState(false);
 
   const shortDescription = description.slice(0, 150);
