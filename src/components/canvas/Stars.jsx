@@ -1,3 +1,4 @@
+/* eslint-disable react/no-unknown-property */
 import * as random from "maath/random/dist/maath-random.esm";
 
 import { Canvas, useFrame } from "@react-three/fiber";
@@ -39,9 +40,10 @@ const Stars = (props) => {
 
   // Cleanup on unmount
   useEffect(() => {
+    const currentRef = ref.current;
     return () => {
-      if (ref.current) {
-        ref.current.geometry?.dispose();
+      if (currentRef) {
+        currentRef.geometry?.dispose();
       }
     };
   }, []);

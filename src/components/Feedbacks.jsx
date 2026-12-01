@@ -1,6 +1,7 @@
+/* eslint-disable react/prop-types */
+/* eslint-disable react/no-unescaped-entities */
 import { fadeIn, textVariant } from "../utils/motion";
 
-import React from "react";
 import { SectionWrapper } from "../hoc";
 import { motion } from "framer-motion";
 import { styles } from "../styles";

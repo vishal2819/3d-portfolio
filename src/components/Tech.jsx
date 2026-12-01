@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from 'react';
 import { SectionWrapper } from '../hoc';
 import { technologies } from '../constants';

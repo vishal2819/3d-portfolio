@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import React from 'react';
 
 class ErrorBoundary extends React.Component {
@@ -61,7 +62,7 @@ class ErrorBoundary extends React.Component {
                 Refresh Page
               </button>
             </div>
-            {process.env.NODE_ENV === 'development' && (
+            {import.meta.env.DEV && (
               <details className="mt-4 text-left">
                 <summary className="text-gray-400 cursor-pointer">Error Details</summary>
                 <pre className="text-xs text-gray-500 mt-2 overflow-auto">
