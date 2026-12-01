@@ -1,43 +1,137 @@
 import { motion } from "motion/react";
+import { useEffect, useState, useRef } from "react";
+import { Cpu, Server, Globe, ShieldCheck, Zap, Layers } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
+import { capabilities } from "../constants";
+import { FlickeringGrid } from "./magicui/flickering-grid";
+import { GlareHover } from "./magicui/index";
 
-const TECH = [
-  { title: "Backend & APIs", desc: "Node.js, Express, TypeScript, REST, GraphQL, microservices" },
-  { title: "Frontend", desc: "React, Next.js, TypeScript, Tailwind, state management" },
-  { title: "AI & ML", desc: "OpenAI API, LangChain, vector search, RAG, LLMs" },
-  { title: "Cloud & DevOps", desc: "AWS, Docker, CI/CD, Kubernetes, serverless" },
-  { title: "Data & Messaging", desc: "MongoDB, PostgreSQL, Redis, RabbitMQ, Kafka" },
+const CAPABILITY_ICONS = [Server, Globe, Cpu, ShieldCheck, Zap, Layers];
+
+const ACCENT_PALETTE = [
+  { accent: "#A8FF2E", border: "rgba(168,255,46,0.2)", glow: "rgba(168,255,46,0.08)" },
+  { accent: "#38BDF8", border: "rgba(56,189,248,0.2)", glow: "rgba(56,189,248,0.08)" },
+  { accent: "#FBBF24", border: "rgba(251,191,36,0.2)", glow: "rgba(251,191,36,0.08)" },
+  { accent: "#A78BFA", border: "rgba(167,139,250,0.2)", glow: "rgba(167,139,250,0.08)" },
+  { accent: "#34D399", border: "rgba(52,211,153,0.2)", glow: "rgba(52,211,153,0.08)" },
+  { accent: "#FB7185", border: "rgba(251,113,133,0.2)", glow: "rgba(251,113,133,0.08)" },
 ];
 
-const TECH_ACCENT = ["bg-accent/8 text-accent border-accent/20", "bg-amber-400/8 text-amber-400 border-amber-400/20", "bg-sky-400/8 text-sky-400 border-sky-400/20", "bg-violet-400/8 text-violet-400 border-violet-400/20", "bg-emerald-400/8 text-emerald-400 border-emerald-400/20"];
-const HOVER_BORDER = ["hover:border-accent/40", "hover:border-amber-400/40", "hover:border-sky-400/40", "hover:border-violet-400/40", "hover:border-emerald-400/40"];
+const DetailRow = ({ label, tags }) => (
+  <div className="py-3 border-t border-border-subtle/50 flex items-baseline gap-4">
+    <span className="font-mono text-caption text-text-muted w-24 shrink-0">{label}</span>
+    <div className="flex flex-wrap gap-1.5">
+      {tags.map((t) => (
+        <span key={t} className="text-xs font-mono text-text-secondary bg-ink border border-border-subtle rounded px-2 py-0.5">
+          {t}
+        </span>
+      ))}
+    </div>
+  </div>
+);
+
+const CapabilityCard = ({ cap, idx, visible }) => {
+  const palette = ACCENT_PALETTE[idx % ACCENT_PALETTE.length];
+  const Icon = CAPABILITY_ICONS[idx % CAPABILITY_ICONS.length];
+
+  // Detailed tag lists per capability
+  const TAG_MAP = {
+    backend: { role: ["Node.js", "Express", "Fastify"], protocols: ["REST", "GraphQL", "WebSocket"], patterns: ["Microservices", "Event-driven", "CQRS"] },
+    frontend: { role: ["React", "Next.js", "TypeScript"], frameworks: ["Tailwind CSS", "Shadcn/ui"], state: ["Zustand", "Redux", "React Query"] },
+    ai: { role: ["OpenAI API", "LangChain"], architectures: ["RAG pipelines", "Vector search"], models: ["LLMs", "Embeddings"] },
+    cloud: { role: ["AWS (EC2, ECS, EKS)"], cicd: ["GitHub Actions", "Jenkins"], infra: ["Terraform", "CloudFormation"] },
+    data: { role: ["PostgreSQL", "MongoDB"], cache: ["Redis"], queues: ["RabbitMQ", "Kafka"] },
+    devops: { role: ["Docker", "Kubernetes"], monitoring: ["Prometheus", "Grafana"], logging: ["ELK Stack", "Datadog"] },
+  };
+
+  const tags = TAG_MAP[cap.id] ?? {};
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      animate={visible ? { opacity: 1, y: 0 } : {}}
+      transition={{ delay: idx * 0.08, duration: 0.5 }}
+    >
+      <GlareHover
+        className="rounded-2xl border bg-ink-elevated/60 overflow-hidden"
+        color={palette.accent}
+        opacity={0.04}
+      >
+        {/* Top accent bar */}
+        <div className="h-1 w-full" style={{ background: `linear-gradient(90deg, ${palette.accent}, transparent)` }} />
+
+        <div className="p-6">
+          {/* Header */}
+          <div className="flex items-start gap-4 mb-5">
+            <div
+              className="w-11 h-11 rounded-xl flex items-center justify-center border shrink-0"
+              style={{ backgroundColor: palette.glow, borderColor: palette.border }}
+            >
+              <Icon className="h-5 w-5" style={{ color: palette.accent }} />
+            </div>
+            <div>
+              <p className="font-mono text-caption text-text-muted uppercase tracking-wider mb-0.5">
+                0{idx + 1}
+              </p>
+              <h3 className="font-display font-bold text-lg text-paper">{cap.title}</h3>
+            </div>
+          </div>
+
+          <p className="text-sm text-text-secondary leading-relaxed mb-5">{cap.description}</p>
+
+          {/* Detail rows */}
+          <div className="space-y-0">
+            {Object.entries(tags).map(([label, values]) => (
+              <DetailRow key={label} label={label} tags={values} />
+            ))}
+          </div>
+        </div>
+      </GlareHover>
+    </motion.div>
+  );
+};
 
 const Tech = () => {
+  const [visible, setVisible] = useState(false);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setVisible(true); }, { threshold: 0.08 });
+    if (sectionRef.current) obs.observe(sectionRef.current);
+    return () => obs.disconnect();
+  }, []);
+
   return (
-    <section id="expertise" className="relative py-section">
-      <div className="max-w-6xl mx-auto px-4">
+    <section
+      id="expertise"
+      ref={sectionRef}
+      className="relative py-section overflow-hidden"
+    >
+      <FlickeringGrid
+        squareSize={3}
+        gridGap={5}
+        color="rgba(168,255,46,0.06)"
+        maxOpacity={0.15}
+        className="pointer-events-none"
+      />
+
+      <div className="max-w-viewport mx-auto px-6 md:px-10 relative z-10">
         <SectionHeading title="Expertise" number="03" />
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+
+        <motion.p
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6 }}
+          animate={visible ? { opacity: 1 } : {}}
+          transition={{ delay: 0.2 }}
+          className="text-body-lg text-text-secondary max-w-xl mt-6 mb-14"
         >
-          {TECH.map((item, idx) => (
-            <motion.div
-              key={item.title}
-              className={`rounded-2xl border bg-[#12121A]/60 backdrop-blur-sm p-6 ${HOVER_BORDER[idx]}`}
-              whileHover={{ y: -4 }}
-              transition={{ type: "spring", stiffness: 80, damping: 14 }}
-            >
-              <div className={`inline-flex items-center justify-center w-10 h-10 rounded-lg border mb-4 ${TECH_ACCENT[idx]}`}>
-                <span className="font-display font-bold text-sm">{idx + 1}</span>
-              </div>
-              <h3 className="text-paper font-bold text-base mb-2">{item.title}</h3>
-              <p className="text-text-secondary text-sm leading-relaxed">{item.desc}</p>
-            </motion.div>
+          A structured view of where deep expertise lives — each domain has its own language, tools, and constraints.
+        </motion.p>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {capabilities.map((cap, idx) => (
+            <CapabilityCard key={cap.id} cap={cap} idx={idx} visible={visible} />
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -1,20 +1,20 @@
-import { About, Contact, Experience, Hero, Feedbacks, Navbar, Tech, Works, Approach } from "./components";
-import ErrorBoundary from "./components/ErrorBoundary";
+import { About, Contact, Experience, Footer, Hero, Feedbacks, Navbar, Tech, Works, Approach } from "./components";
 
 const App = () => {
   return (
-    <div className="bg-[#0B0B13]">
+    <div className="bg-ink min-h-screen">
       <Navbar />
       <main>
-        <ErrorBoundary><Hero /></ErrorBoundary>
+        <Hero />
         <About />
-        <Experience />
-        <Tech />
         <Works />
+        <Tech />
+        <Experience />
         <Approach />
         <Feedbacks />
         <Contact />
       </main>
+      <Footer />
     </div>
   );
 };

@@ -26,12 +26,12 @@ export const heroStats = [
 ];
 
 export const navLinks = [
-  { id: 'about', title: 'About' },
-  { id: 'experience', title: 'Experience' },
-  { id: 'expertise', title: 'Expertise' },
-  { id: 'work', title: 'Work' },
-  { id: 'approach', title: 'Approach' },
-  { id: 'contact', title: 'Contact' },
+  { id: 'about',      label: 'About',     number: '01' },
+  { id: 'experience', label: 'Experience',number: '04' },
+  { id: 'expertise',  label: 'Expertise', number: '03' },
+  { id: 'work',       label: 'Work',      number: '02' },
+  { id: 'approach',   label: 'Approach',  number: '05' },
+  { id: 'contact',    label: 'Contact',   number: '06' },
 ];
 
 export const experiences = [

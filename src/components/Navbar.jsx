@@ -1,72 +1,181 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Menu, X } from "lucide-react";
-import { navLinks } from "../constants";
+import { Menu, X, ChevronDown } from "lucide-react";
+import { navLinks, RESUME_URL } from "../constants";
 
 const scrollTo = (id) => {
   const el = document.getElementById(id);
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 };
 
+// Active section tracking via intersection observer
+function useActiveSection(ids) {
+  const [active, setActive] = useState("top");
+
+  useState(() => {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.intersectionRatio - b.intersectionRatio);
+        if (visible.length > 0) setActive(visible[visible.length - 1].target.id);
+      },
+      { threshold: [0, 0.25, 0.5, 0.75, 1], rootMargin: "-80px 0px -40% 0px" }
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) obs.observe(el);
+    });
+    return () => obs.disconnect();
+  });
+
+  return active;
+}
+
+const SECTION_IDS = ["top", "about", "work", "expertise", "experience", "approach", "contact"];
+
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const active = useActiveSection(SECTION_IDS);
+
+  const handleNav = (id) => {
+    setMobileOpen(false);
+    scrollTo(id);
+  };
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 bg-[#0B0B13]/95 backdrop-blur-sm border-b border-[#2A2A3A]">
-      <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-        <a onClick={() => scrollTo("top")} className="font-display font-bold text-xl text-paper cursor-pointer select-none">
-          Vishal <span className="text-accent">Ramteke</span>
-        </a>
+    <motion.nav
+      initial={{ y: -64 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      className="fixed top-0 left-0 w-full z-50 bg-ink/90 backdrop-blur-md border-b border-border-subtle/60"
+      role="navigation"
+      aria-label="Main navigation"
+    >
+      {/* Progress bar */}
+      <ScrollProgress />
 
-        {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <button
-              key={link.id}
-              onClick={() => scrollTo(link.id)}
-              className="font-mono text-xs uppercase tracking-widest text-text-muted hover:text-accent transition-colors duration-fast cursor-pointer"
+      <div className="max-w-viewport mx-auto px-6 md:px-10">
+        <div className="flex items-center justify-between h-16">
+          {/* Logo */}
+          <button
+            onClick={() => handleNav("top")}
+            className="font-display font-bold text-lg text-paper hover:text-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+            aria-label="Go to top"
+          >
+            vishal<span className="text-accent">.</span>ramteke
+          </button>
+
+          {/* Desktop links */}
+          <div className="hidden md:flex items-center gap-1">
+            {navLinks.map((link) => {
+              const isActive = active === link.id;
+              return (
+                <button
+                  key={link.id}
+                  onClick={() => handleNav(link.id)}
+                  className={`relative px-3 py-2 rounded-lg text-sm font-mono transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                    isActive ? "text-accent" : "text-text-muted hover:text-paper"
+                  }`}
+                  aria-current={isActive ? "true" : undefined}
+                >
+                  {link.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="activeNav"
+                      className="absolute inset-x-1 -bottom-px h-px bg-accent"
+                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    />
+                  )}
+                </button>
+              );
+            })}
+
+            <a
+              href={RESUME_URL}
+              download
+              className="ml-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-accent/10 border border-accent/30 text-accent text-sm font-medium hover:bg-accent/20 transition-colors"
             >
-              {link.title}
-            </button>
-          ))}
-        </div>
+              CV
+              <ChevronDown className="h-3.5 w-3.5" />
+            </a>
+          </div>
 
-        {/* Mobile menu button */}
-        <button
-          className="md:hidden p-2 text-paper"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle menu"
-        >
-          {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+          {/* Mobile toggle */}
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="md:hidden w-9 h-9 rounded-lg border border-border-subtle flex items-center justify-center text-text-muted hover:text-paper transition-colors"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile menu */}
       <AnimatePresence>
-        {isOpen && (
+        {mobileOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-border-subtle bg-[#0B0B13]"
+            transition={{ duration: 0.25 }}
+            className="md:hidden border-t border-border-subtle overflow-hidden"
           >
-            <div className="flex flex-col px-4 py-4 gap-4">
-              {navLinks.map((link) => (
-                <button
-                  key={link.id}
-                  onClick={() => { scrollTo(link.id); setIsOpen(false); }}
-                  className="font-mono text-sm uppercase tracking-widest text-text-muted hover:text-accent transition-colors cursor-pointer text-left"
-                >
-                  {link.title}
-                </button>
-              ))}
+            <div className="px-6 py-4 space-y-1">
+              {navLinks.map((link, i) => {
+                const isActive = active === link.id;
+                return (
+                  <button
+                    key={link.id}
+                    onClick={() => handleNav(link.id)}
+                    className={`w-full text-left px-4 py-3 rounded-xl text-sm font-mono transition-colors ${
+                      isActive
+                        ? "text-accent bg-accent/5"
+                        : "text-text-secondary hover:text-paper hover:bg-ink-elevated"
+                    }`}
+                    style={{ animationDelay: `${i * 40}ms` }}
+                  >
+                    <span className="text-text-muted mr-3">{link.number}</span>
+                    {link.label}
+                  </button>
+                );
+              })}
+              <a
+                href={RESUME_URL}
+                download
+                className="mt-3 flex items-center gap-2 px-4 py-3 rounded-xl border border-border-subtle text-sm font-mono text-text-muted hover:text-accent hover:border-accent/30 transition-colors"
+              >
+                Download CV
+              </a>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </motion.nav>
   );
 };
 
-export default Navbar;
+function ScrollProgress() {
+  const [progress, setProgress] = useState(0);
+  useState(() => {
+    const update = () => {
+      const st = window.scrollY;
+      const dh = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(dh > 0 ? Math.min(st / dh, 1) : 0);
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  });
 
+  return (
+    <div className="h-px bg-border-subtle/40 w-full">
+      <motion.div
+        className="h-full bg-accent"
+        style={{ width: `${progress * 100}%` }}
+        transition={{ type: "tween", duration: 0.1 }}
+      />
+    </div>
+  );
+}
+
+export default Navbar;

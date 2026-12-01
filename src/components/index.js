@@ -7,6 +7,7 @@ import Works from './Works';
 import Feedbacks from './Feedbacks';
 import Contact from './Contact';
 import Approach from './Approach';
+import Footer from './Footer';
 import { SectionHeading } from './SectionHeading';
 
 export {
@@ -19,5 +20,6 @@ export {
   Feedbacks,
   Contact,
   Approach,
-  SectionHeading
-}
+  Footer,
+  SectionHeading,
+};

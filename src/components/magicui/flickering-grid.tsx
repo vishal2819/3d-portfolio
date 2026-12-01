@@ -1,75 +1,61 @@
-"use client";
-
 import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "../../lib/cn";
 
-export interface FlickeringGridProps extends React.SVGProps<SVGSVGElement> {
-  squareSize?: number;
-  gridGap?: number;
-  flickerChance?: number;
-  color?: string;
-  width?: number;
-  height?: number;
-  className?: string;
-  maxOpacity?: number;
-}
-
-export const FlickeringGrid = ({
+/**
+ * FlickeringGrid — SVG dot grid with staggered pulse animation
+ * Ported from magicui.design
+ */
+export function FlickeringGrid({
   squareSize = 4,
   gridGap = 6,
-  flickerChance = 0.3,
   color = "rgba(168, 255, 46, 0.15)",
-  width,
-  height,
-  className,
   maxOpacity = 0.3,
-  ...props
-}: FlickeringGridProps) => {
-  const svgRef = useRef<SVGSVGElement>(null);
+  className = "",
+}) {
+  const svgRef = useRef(null);
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
-  const id = useId();
+  const id = useId().replace(/:/g, "");
 
   useEffect(() => {
-    const updateDimensions = () => {
+    const update = () => {
       if (svgRef.current?.parentElement) {
         const { width, height } = svgRef.current.parentElement.getBoundingClientRect();
         setDimensions({ width, height });
       }
     };
-    updateDimensions();
-    window.addEventListener("resize", updateDimensions);
-    return () => window.removeEventListener("resize", updateDimensions);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
   }, []);
 
   const { width: w, height: h } = dimensions;
-  const cols = Math.floor(w / (squareSize + gridGap));
-  const rows = Math.floor(h / (squareSize + gridGap));
+  const cols = w > 0 ? Math.floor(w / (squareSize + gridGap)) : 0;
+  const rows = h > 0 ? Math.floor(h / (squareSize + gridGap)) : 0;
+  const count = Math.min(cols * rows, 300);
 
-  const squares = Array.from({ length: Math.min(cols * rows, 200) }, (_, i) => ({
-    id: i,
+  const squares = Array.from({ length: count }, (_, i) => ({
     x: (i % cols) * (squareSize + gridGap),
     y: Math.floor(i / cols) * (squareSize + gridGap),
-    delay: Math.random() * 5,
-    duration: 2 + Math.random() * 3,
+    delay: Math.random() * 4,
+    dur: 2 + Math.random() * 3,
   }));
 
   return (
     <svg
       ref={svgRef}
       aria-hidden="true"
-      className={cn("absolute inset-0 h-full w-full", className)}
-      {...props}
+      className={cn("absolute inset-0 w-full h-full", className)}
     >
       <defs>
-        <radialGradient id={`${id}-grad`} cx="50%" cy="50%" r="50%">
+        <radialGradient id={`fg-${id}`} cx="50%" cy="50%" r="60%">
           <stop offset="0%" stopColor={color} stopOpacity={maxOpacity} />
           <stop offset="100%" stopColor={color} stopOpacity="0" />
         </radialGradient>
       </defs>
-      <rect width="100%" height="100%" fill={`url(#${id}-grad)`} />
-      {squares.map((sq) => (
+      <rect width="100%" height="100%" fill={`url(#fg-${id})`} />
+      {squares.map((sq, i) => (
         <rect
-          key={sq.id}
+          key={i}
           x={sq.x}
           y={sq.y}
           width={squareSize}
@@ -80,7 +66,7 @@ export const FlickeringGrid = ({
           <animate
             attributeName="opacity"
             values={`0;${maxOpacity};0`}
-            dur={`${sq.duration}s`}
+            dur={`${sq.dur}s`}
             begin={`${sq.delay}s`}
             repeatCount="indefinite"
           />
@@ -88,4 +74,4 @@ export const FlickeringGrid = ({
       ))}
     </svg>
   );
-};
+}
