@@ -57,6 +57,9 @@ export function MagicCard({
     [mounted, gradientFrom, gradientTo]
   );
 
+  const borderGlowBg = useMotionTemplate`linear-gradient(135deg, ${gradientFrom}40, ${gradientTo}40)`;
+  const spotlightBg = useMotionTemplate`radial-gradient(${gradientSize}px circle at ${springX}px ${springY}px, ${gradientColor}, transparent 70%)`;
+
   if (!mounted) return <div className={className} {...props}>{children}</div>;
 
   return (
@@ -68,25 +71,16 @@ export function MagicCard({
       {...props}
     >
       {/* Animated border glow */}
-      <div
+      <motion.div
         className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{
-          background: useMotionTemplate`
-            linear-gradient(135deg, ${gradientFrom}40, ${gradientTo}40)
-          `,
-        }}
+        style={{ background: borderGlowBg }}
       />
 
       {/* Spotlight fill */}
       <motion.div
         className="pointer-events-none absolute inset-px rounded-xl bg-[#0D0D16]"
         style={{
-          background: useMotionTemplate`
-            radial-gradient(${gradientSize}px circle at ${springX}px ${springY}px,
-              ${gradientColor},
-              transparent 70%
-            )
-          `,
+          background: spotlightBg,
           opacity: gradientOpacity,
         }}
       />
