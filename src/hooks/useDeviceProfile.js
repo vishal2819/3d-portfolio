@@ -1,10 +1,5 @@
 import { useEffect, useState } from 'react';
 
-const getMatch = (query) => {
-  if (typeof window === 'undefined') return false;
-  return window.matchMedia(query).matches;
-};
-
 export const useDeviceProfile = () => {
   const [profile, setProfile] = useState({
     isMobile: false,

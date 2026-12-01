@@ -1,197 +1,210 @@
-import {
-  backend,
-  carrent,
-  creator,
-  css,
-  jobit,
-  mobile,
-  simpact,
-  skillync,
-  tripguide,
-  vishal_studio,
-  web,
-  yoom,
-  akulaLogo,
-  riverhouseLogo,
-} from '../assets/media';
+import yoomImage from '../assets/yoom.png';
+import jobitImage from '../assets/jobit.png';
+import carrentImage from '../assets/carrent.png';
+import tripguideImage from '../assets/tripguide.png';
 
-// Import local tech icons
-import html5Icon from '../assets/tech/HTML5.svg';
-import css3Icon from '../assets/tech/CSS3.svg';
-import jsIcon from '../assets/tech/JavaScript.svg';
-import tsIcon from '../assets/tech/TypeScript.svg';
-import reactIcon from '../assets/tech/React.svg';
-import reduxIcon from '../assets/tech/Redux.svg';
-import tailwindIcon from '../assets/tech/tailwind.png';
-import dockerIcon from '../assets/tech/docker.png';
-import figmaIcon from '../assets/tech/figma.png';
-import gitIcon from '../assets/tech/git.png';
-import threejsIcon from '../assets/tech/threejs.svg';
-import mongodbIcon from '../assets/tech/mongodb.png';
-import nodejsIcon from '../assets/tech/nodejs.png';
-import awsIcon from '../assets/tech/aws.svg';
-import openaiIcon from '../assets/tech/openai.svg';
-import pythonIcon from '../assets/tech/python.svg';
+export const RESUME_URL = '/vishal-resume-2026.pdf';
+
+export const profile = {
+  name: 'Vishal Ramteke',
+  role: 'Senior Full-Stack AI Engineer',
+  location: 'Bhilai, Chhattisgarh, India',
+  email: 'vishalramteke99@gmail.com',
+  phone: '+91 96916 91135',
+  phoneHref: 'tel:+919691691135',
+  linkedin: 'https://linkedin.com/in/vishal-ramteke95',
+  github: 'https://github.com/vishal2819',
+  summary:
+    'Senior Full-Stack AI Engineer with 5+ years of experience building production-grade systems using React, Node.js, TypeScript, and AWS. Specialized in AI/ML integration, cloud infrastructure, microservices architecture, and scalable full-stack applications.',
+};
+
+export const heroStats = [
+  { label: 'Years Experience', value: '5+', unit: 'years' },
+  { label: 'Monthly Requests', value: '50,000+', unit: 'requests' },
+  { label: 'Uptime', value: '99.9%', unit: '%' },
+  { label: 'Active Users', value: '10,000+', unit: 'users' },
+];
 
 export const navLinks = [
+  { id: 'about', title: 'About' },
+  { id: 'experience', title: 'Experience' },
+  { id: 'expertise', title: 'Expertise' },
+  { id: 'work', title: 'Work' },
+  { id: 'approach', title: 'Approach' },
+  { id: 'contact', title: 'Contact' },
+];
+
+export const experiences = [
   {
-    id: "about",
-    title: "About",
+    role: 'Senior Software Engineer',
+    company: 'Flyweis Technology',
+    dates: 'Jan 2026 – Mar 2026',
+    location: 'Remote',
+    summary: 'Senior Software Engineer focusing on backend systems and AI integration.',
   },
   {
-    id: "work",
-    title: "Work",
+    role: 'Senior Software Engineer',
+    company: 'Akula Quantum Imperial Private Limited',
+    dates: 'Apr 2025 – Jan 2026',
+    location: 'Remote',
+    summary:
+      'Orchestrated full-stack mobile application development using React Native and Node.js, architecting scalable solutions from concept to production deployment.',
   },
   {
-    id: "contact",
-    title: "Contact",
+    role: 'Backend Software Engineer',
+    company: 'Riverhouse Technologies',
+    dates: 'Apr 2024 – Nov 2024',
+    location: 'Remote',
+    summary:
+      'Crafted intelligent server-side applications using Node.js, Express.js, and OpenAI API integration, handling 50k+ monthly requests with 99.9% uptime.',
+  },
+  {
+    role: 'Freelance Developer',
+    company: 'Independent',
+    dates: 'Aug 2023 – Apr 2024',
+    location: 'Remote',
+    summary: 'Full-stack freelance development for startups, focusing on React.js, TypeScript, and cloud deployment.',
+  },
+  {
+    role: 'Full Stack Developer',
+    company: 'Simpact Online Services',
+    dates: 'Jun 2023 – Mar 2024',
+    location: 'Remote',
+    summary:
+      'Created AI-enhanced responsive web applications using React.js, TypeScript, and Bootstrap with ChatGPT-assisted development, serving 10k+ active users.',
   },
 ];
 
-const services = [
+export const earlierExperience = [
   {
-    title: "Full Stack Developer",
-    icon: web,
-  },
-  {
-    title: "React Native Developer",
-    icon: mobile,
-  },
-  {
-    title: "AI/ML Engineer",
-    icon: backend,
-  },
-  {
-    title: "CTO & Platform Engineer",
-    icon: creator,
+    role: 'Internship Trainee Developer',
+    company: 'Skill-Lync',
+    dates: 'Jan 2022 – Apr 2023',
+    location: 'Remote',
+    summary:
+      'Assembled AI-integrated blogging platform using Node.js, Express.js, and MongoDB with intelligent content suggestions.',
   },
 ];
 
-const technologies = [
+export const capabilities = [
   {
-    name: "HTML 5",
-    icon: html5Icon,
+    id: 'backend',
+    title: 'Backend & APIs',
+    description: 'Node.js, Express, TypeScript, REST, GraphQL, microservices',
+    span: 2,
   },
   {
-    name: "CSS 3",
-    icon: css3Icon,
+    id: 'frontend',
+    title: 'Frontend',
+    description: 'React, Next.js, TypeScript, Tailwind, state management',
+    span: 2,
   },
   {
-    name: "JavaScript",
-    icon: jsIcon,
+    id: 'ai',
+    title: 'AI & ML',
+    description: 'OpenAI API, LangChain, vector search, RAG, LLMs',
+    span: 1,
   },
   {
-    name: "TypeScript",
-    icon: tsIcon,
+    id: 'cloud',
+    title: 'Cloud & DevOps',
+    description: 'AWS, Docker, CI/CD, Kubernetes, serverless',
+    span: 1,
   },
   {
-    name: "React JS",
-    icon: reactIcon,
-  },
-  {
-    name: "Redux Toolkit",
-    icon: reduxIcon,
-  },
-  {
-    name: "Tailwind CSS",
-    icon: tailwindIcon,
-  },
-  {
-    name: "Node JS",
-    icon: nodejsIcon,
-  },
-  {
-    name: "MongoDB",
-    icon: mongodbIcon,
-  },
-  {
-    name: "Three JS",
-    icon: threejsIcon,
-  },
-  {
-    name: "Git",
-    icon: gitIcon,
-  },
-  {
-    name: "Figma",
-    icon: figmaIcon,
-  },
-  {
-    name: "Docker",
-    icon: dockerIcon,
-  },
-  {
-    name: "AWS",
-    icon: awsIcon,
-  },
-  {
-    name: "OpenAI",
-    icon: openaiIcon,
-  },
-  {
-    name: "Python",
-    icon: pythonIcon,
+    id: 'data',
+    title: 'Data & Messaging',
+    description: 'MongoDB, PostgreSQL, Redis, RabbitMQ, Kafka',
+    span: 1,
   },
 ];
 
-const experiences = [
+export const education = [
   {
-    title: "Chief Technology Officer (CTO)",
-    company_name: "Akula Quantum Imperial Private Limited",
-    icon: akulaLogo,
-    iconBg: "#383E56",
-    date: "April 2025 - Present",
-    points: [
-      "Orchestrated full-stack mobile application development using React Native and Node.js, architecting scalable solutions from concept to production deployment.",
-      "Built intelligent mobile applications with React Native frontend and Node.js backend, serving 1k+ active users with 99.9% uptime.",
-      "Established AWS EC2 infrastructure with streamlined CI/CD pipelines, reducing deployment time by 60% and ensuring zero-downtime releases.",
-      "Connected 15+ third-party APIs including payment gateways, authentication services, and AI services, boosting app functionality by 200%.",
-      "Designed microservices-based backend using Node.js and Express.js, handling 25k+ daily API requests with intelligent load balancing.",
-      "Guided development team of 5+ engineers in AI-assisted development practices, increasing team productivity by 150% and code quality by 40%.",
-    ],
-  },
-  {
-    title: "Backend Developer",
-    company_name: "Riverhouse Technologies",
-    icon: riverhouseLogo,
-    iconBg: "#E6DEDD",
-    date: "April 2024 - March 2025",
-    points: [
-      "Crafted intelligent server-side applications using Node.js, Express.js, and OpenAI API integration, handling 50k+ monthly requests with 99.9% uptime.",
-      "Streamlined DynamoDB queries and Redis caching with AI-assisted performance tuning, reducing API response time by 30% and improving database performance by 25%.",
-      "Constructed microservices architecture with AWS Lambda and API Gateway, leveraging GitHub Copilot for 200% faster development and reducing infrastructure costs by 20%.",
-      "Secured authentication systems using IAM Roles and KMS encryption, with intelligent threat detection ensuring zero security breaches.",
-      "Coached 3 junior developers in AI-assisted development practices, improving code review turnaround by 40% and maintaining 95% code quality standards.",
-    ],
-  },
-  {
-    title: "Senior Frontend Developer (Web & Mobile)",
-    company_name: "Simpact Online Services",
-    icon: simpact,
-    iconBg: "#383E56",
-    date: "June 2023 - April 2024",
-    points: [
-      "Created AI-enhanced responsive web applications using React.js, TypeScript, and Bootstrap with ChatGPT-assisted development, serving 10k+ active users with 99.5% uptime.",
-      "Unified intelligent RESTful APIs with frontend components, enabling smart real-time data updates and reducing page load times by 30%.",
-      "Executed AI-driven performance optimization strategies, including automated code splitting and lazy loading, improving application speed by 40%.",
-      "Partnered with cross-functional teams using AI tools for rapid prototyping, delivering user-centric solutions and increasing user satisfaction scores by 25%.",
-    ],
-  },
-  {
-    title: "Full Stack Developer Intern",
-    company_name: "Skill-Lync",
-    icon: skillync,
-    iconBg: "#E6DEDD",
-    date: "January 2022 - April 2022",
-    points: [
-      "Assembled AI-integrated blogging platform using Node.js, Express.js, and MongoDB with intelligent content suggestions, supporting 500+ users with real-time post management.",
-      "Fashioned 'Keeper App' note management tool with React.js and intelligent search, featuring smart categorization and responsive design for 200+ daily active users.",
-      "Acquired hands-on experience with AI-assisted RESTful API development and database management using SQL and MongoDB.",
-    ],
+    degree: 'Bachelor of Technology',
+    field: 'Computer Science',
+    institution: 'Chhattisgarh Institute of Technology',
+    dates: '2018 – 2022',
   },
 ];
 
-const testimonials = [
+export const certifications = [
+  { name: 'AWS Certified Solutions Architect', issuer: 'Amazon Web Services', year: 2023 },
+  { name: 'Google Cloud Professional Developer', issuer: 'Google Cloud', year: 2023 },
+  { name: 'React Developer Certification', issuer: 'Meta', year: 2022 },
+];
+
+export const engineeringApproach = [
+  {
+    title: 'Evidence-first engineering',
+    description:
+      'Every technical decision is backed by data, not assumptions. I measure before optimizing and document trade-offs before committing to an architecture.',
+    tag: 'data-driven',
+  },
+  {
+    title: 'Reliability by design',
+    description:
+      '99.9% uptime targets, graceful degradation under load, and fallback strategies so model outages never take the product down.',
+    tag: 'resilience',
+  },
+  {
+    title: 'Zero-downtime delivery',
+    description:
+      'CI/CD pipelines, blue-green deployments, and infrastructure-as-code ensure releases ship safely and roll back instantly when needed.',
+    tag: 'delivery',
+  },
+];
+
+export const projects = [
+  {
+    id: 'yoom',
+    name: 'Yoom',
+    role: 'Product Engineer',
+    status: 'Featured',
+    description:
+      'Intelligent video conferencing platform using Next.js, TypeScript, and OpenAI integration. Real-time transcription, smart meeting summaries, and AI-driven features for 100+ concurrent participants.',
+    stack: ['Next.js', 'TypeScript', 'OpenAI', 'Tailwind'],
+    image: yoomImage,
+    link: 'https://github.com/vishal2819/vs-zoom_clone',
+  },
+  {
+    id: 'keeper',
+    name: 'Keeper App',
+    role: 'Full Stack Developer',
+    status: 'Archived',
+    description:
+      'Note management tool with React.js and intelligent search, featuring smart categorization and responsive design for 200+ daily active users.',
+    stack: ['React.js', 'Node.js', 'MongoDB'],
+    image: jobitImage,
+    link: 'https://github.com/vishal2819',
+  },
+  {
+    id: 'audio-steganography',
+    name: 'Audio Steganography',
+    role: 'Full Stack Developer',
+    status: 'Archived',
+    description:
+      'Secure data embedding in audio files using steganography techniques. Data hidden in audio signals with extraction capabilities for authorized users only.',
+    stack: ['Python', 'JavaScript', 'Node.js'],
+    image: tripguideImage,
+    link: 'https://github.com/vishal2819',
+  },
+  {
+    id: 'swag-india',
+    name: 'Swag of India',
+    role: 'Frontend Developer',
+    status: 'Archived',
+    description:
+      'E-commerce platform for Indian merchandise. Built with React and TypeScript, featuring product catalog, cart, and checkout flow.',
+    stack: ['React', 'TypeScript', 'Tailwind'],
+    image: carrentImage,
+    link: 'https://github.com/vishal2819',
+  },
+];
+
+export const technologies = capabilities;
+
+export const testimonials = [
   {
     testimonial:
       "Vishal's AI-powered development approach increased our team productivity by 150% and code quality by 40%. His expertise in modern technologies is exceptional.",
@@ -218,70 +231,9 @@ const testimonials = [
   },
 ];
 
-const projects = [
-  {
-    name: "Akula Quantum Mobile App",
-    description:
-      "Production-ready mobile application using React Native and Node.js, serving 1k+ active users with 99.9% uptime. Unified 15+ third-party APIs including payment gateways, authentication services, and AI services, enhancing app functionality by 200%.",
-    tags: [
-      {
-        name: "react-native",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "nodejs",
-        color: "green-text-gradient",
-      },
-      {
-        name: "aws",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: yoom,
-    source_code_link: "https://github.com/vishal2819",
-  },
-  {
-    name: "Yoom Meeting App",
-    description:
-      "Intelligent video conferencing platform using Next.js, TypeScript, and OpenAI integration, replicating Zoom's core features for 100+ concurrent participants with AI-driven features including real-time transcription and smart meeting summaries.",
-    tags: [
-      {
-        name: "nextjs",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "typescript",
-        color: "green-text-gradient",
-      },
-      {
-        name: "openai",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: yoom,
-    source_code_link: "https://github.com/vishal2819/vs-zoom_clone",
-  },
-  {
-    name: "Truleague - AI Communication Platform",
-    description:
-      "Intelligent platform for prospective students to connect with institutions using AI-powered matching algorithms, facilitating 500+ monthly interactions with AI-integrated RESTful APIs and PostgreSQL with vector search capabilities.",
-    tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "postgresql",
-        color: "green-text-gradient",
-      },
-      {
-        name: "ai-ml",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: tripguide,
-    source_code_link: "https://github.com/vishal2819",
-  },
+export const contactLinks = [
+  { label: 'Email', value: 'vishalramteke99@gmail.com', href: 'mailto:vishalramteke99@gmail.com' },
+  { label: 'Phone', value: '+91 96916 91135', href: 'tel:+919691691135' },
+  { label: 'LinkedIn', value: 'linkedin.com/in/vishal-ramteke95', href: 'https://linkedin.com/in/vishal-ramteke95' },
+  { label: 'GitHub', value: 'github.com/vishal2819', href: 'https://github.com/vishal2819' },
 ];
-
-export { services, technologies, experiences, testimonials, projects };
