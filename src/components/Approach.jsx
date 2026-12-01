@@ -1,136 +1,114 @@
-import { motion } from "framer-motion";
-import { useRef, useEffect } from "react";
+import { motion } from "motion/react";
 import { SectionHeading } from "./SectionHeading";
 import { BrainCircuit, ShieldCheck, Rocket } from "lucide-react";
 import { engineeringApproach } from "../constants";
+import { MagicCard } from "./magicui/magic-card";
+import { FlickeringGrid } from "./magicui/flickering-grid";
 
 const THEMES = [
-  { color: "#A8FF2E", name: "accent" },
-  { color: "#FBBF24", name: "amber-400" },
-  { color: "#38BDF8", name: "sky-400" },
+  {
+    color: "#A8FF2E",
+    name: "accent",
+    gradientFrom: "#A8FF2E",
+    gradientTo: "#38BDF8",
+    label: "[DATA-DRIVEN]",
+    statValue: "99.9%",
+    statLabel: "UPTIME TARGET",
+  },
+  {
+    color: "#FBBF24",
+    name: "amber-400",
+    gradientFrom: "#FBBF24",
+    gradientTo: "#A8FF2E",
+    label: "[RESILIENCE]",
+    statValue: "∞",
+    statLabel: "FAIL-SAFES",
+  },
+  {
+    color: "#38BDF8",
+    name: "sky-400",
+    gradientFrom: "#38BDF8",
+    gradientTo: "#A8FF2E",
+    label: "[ZERO-DOWNTIME]",
+    statValue: "<2min",
+    statLabel: "DEPLOY TIME",
+  },
 ];
 
 const ICONS = [BrainCircuit, ShieldCheck, Rocket];
 
-// Dot-grid background
-const DOT_BG =
-  "url(\"data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%232A2A3A' fill-opacity='0.5'%3E%3Ccircle cx='1' cy='1' r='0.8'/%3E%3C/g%3E%3C/svg%3E\")";
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.18, delayChildren: 0.25 },
-  },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 50, scale: 0.96 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { type: "spring", stiffness: 70, damping: 15, duration: 0.8 },
-  },
-};
+// Staggered card entrance animation
+function getCardVariant(i) {
+  return {
+    hidden: { opacity: 0, y: 60, scale: 0.95 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: {
+        type: "spring",
+        stiffness: 60,
+        damping: 15,
+        delay: i * 0.15,
+        duration: 0.9,
+      },
+    },
+  };
+}
 
 const ApproachCard = ({ item, index }) => {
   const theme = THEMES[index];
   const Icon = ICONS[index];
-  const cardRef = useRef(null);
-
-  // Track mouse for radial gradient sweep
-  useEffect(() => {
-    const el = cardRef.current;
-    if (!el) return;
-    const handler = (e) => {
-      const rect = el.getBoundingClientRect();
-      el.style.setProperty("--mx", `${((e.clientX - rect.left) / rect.width) * 100}%`);
-      el.style.setProperty("--my", `${((e.clientY - rect.top) / rect.height) * 100}%`);
-    };
-    el.addEventListener("mousemove", handler);
-    return () => el.removeEventListener("mousemove", handler);
-  }, []);
-
-  const ringColor = theme.name === "accent" ? "rgba(168,255,46," : theme.name === "amber-400" ? "rgba(251,191,36," : "rgba(56,189,248,";
-  const badgeText = ["DATA-DRIVEN", "RESILIENCE", "ZERO-DOWNTIME"][index];
-  const statValue = ["99.9%", "∞ fail-safes", "< 2 min"][index];
 
   return (
-    <motion.div
-      ref={cardRef}
-      variants={cardVariants}
-      className="relative group rounded-2xl border border-border-subtle bg-[#0D0D16]/95 backdrop-blur-sm overflow-hidden min-h-[300px] flex flex-col cursor-default transition-all duration-500 hover:border-[var(--hover-border,#3A3A4A)]"
-      style={{
-        "--hover-border": theme.color,
-        "--glow-color": theme.color,
-      }}
+    <MagicCard
+      gradientColor={theme.color + "18"}
+      gradientFrom={theme.gradientFrom}
+      gradientTo={theme.gradientTo}
+      className="rounded-2xl min-h-[300px] flex flex-col"
     >
-      {/* Top accent line */}
-      <div
-        className="h-px w-full opacity-50 group-hover:opacity-100 transition-opacity duration-500"
-        style={{
-          background: `linear-gradient(90deg, transparent, ${theme.color}, transparent)`,
-        }}
-      />
-
-      {/* Ambient glow blob top-right */}
-      <div
-        className="absolute -top-20 -right-20 w-40 h-40 rounded-full blur-[80px] pointer-events-none opacity-60 group-hover:opacity-100 transition-opacity duration-700"
-        style={{ backgroundColor: theme.color }}
-      />
-
-      {/* Giant watermark number */}
-      <div className="absolute bottom-2 left-5 select-none pointer-events-none">
+      {/* Watermark number */}
+      <div className="absolute top-4 right-6 select-none pointer-events-none">
         <span
-          className="font-display font-black text-[8rem] leading-none block"
-          style={{
-            color: "rgba(244,241,234,0.03)",
-            lineHeight: 0.85,
-            letterSpacing: "-0.04em",
-          }}
+          className="font-display font-black text-6xl leading-none block"
+          style={{ color: `${theme.color}12`, lineHeight: 0.85 }}
         >
           {String(index + 1).padStart(2, "0")}
         </span>
       </div>
 
-      {/* Mouse-following radial gradient */}
-      <div
-        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-0"
-        style={{
-          background: `radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), ${ringColor}0.07), transparent)`,
-        }}
-      />
-
-      {/* Content */}
-      <div className="relative z-10 flex flex-col flex-1 p-7 pt-9">
+      <div className="relative z-10 flex flex-col h-full p-7 pt-9">
         {/* Tag */}
         <motion.span
-          className="font-mono text-[10px] uppercase tracking-[0.2em] text-text-muted mb-4 inline-flex items-center gap-2"
-          initial={{ opacity: 0, x: -8 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: index * 0.18 + 0.3 }}
+          className="font-mono text-[10px] uppercase tracking-[0.2em] text-text-muted/70 mb-4 inline-flex items-center gap-2"
+          initial={{ opacity: 0, x: -6 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: index * 0.15 + 0.3, duration: 0.4 }}
         >
           <span
             className="w-1.5 h-1.5 rounded-full inline-block"
-            style={{ backgroundColor: theme.color, boxShadow: `0 0 6px ${theme.color}` }}
+            style={{
+              backgroundColor: theme.color,
+              boxShadow: `0 0 6px ${theme.color}`,
+            }}
           />
-          [{badgeText}]
+          {theme.label}
         </motion.span>
 
-        {/* Icon */}
+        {/* Icon badge */}
         <div className="relative w-12 h-12 mb-5">
-          {/* Pulse ring */}
           <motion.div
-            className="absolute inset-0 rounded-xl"
-            style={{ backgroundColor: `${theme.color}14`, border: `1px solid ${theme.color}30` }}
-            animate={{ scale: [1, 1.15, 1], opacity: [0.6, 0.15, 0.6] }}
+            className="absolute inset-0 rounded-xl opacity-40"
+            style={{ backgroundColor: theme.color + "20" }}
+            animate={{ scale: [1, 1.2, 1], opacity: [0.4, 0.1, 0.4] }}
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
           />
           <div
-            className="relative w-12 h-12 rounded-xl flex items-center justify-center"
-            style={{ backgroundColor: `${theme.color}14`, border: `1px solid ${theme.color}25` }}
+            className="relative w-12 h-12 rounded-xl flex items-center justify-center border"
+            style={{
+              backgroundColor: theme.color + "15",
+              borderColor: theme.color + "30",
+            }}
           >
             <Icon className="h-6 w-6" style={{ color: theme.color }} />
           </div>
@@ -147,48 +125,51 @@ const ApproachCard = ({ item, index }) => {
         </p>
 
         {/* Bottom row */}
-        <div className="mt-6 pt-4 border-t border-border-subtle flex items-center justify-between">
-          <span className="font-mono text-xs text-text-muted/50">
+        <div className="mt-6 pt-4 border-t border-white/5 flex items-center justify-between">
+          <span className="font-mono text-xs text-text-muted/40">
             0{index + 1}/03
           </span>
-          {/* Live stat pill */}
           <div
             className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border"
             style={{
-              backgroundColor: `${theme.color}0d`,
-              borderColor: `${theme.color}25`,
+              backgroundColor: theme.color + "10",
+              borderColor: theme.color + "25",
             }}
           >
-            <span
-              className="font-mono text-xs font-bold"
-              style={{ color: theme.color }}
-            >
-              {statValue}
+            <span className="font-mono text-xs font-bold" style={{ color: theme.color }}>
+              {theme.statValue}
+            </span>
+            <span className="font-mono text-[10px] text-text-muted/60 hidden sm:inline">
+              {theme.statLabel}
             </span>
           </div>
         </div>
       </div>
-    </motion.div>
+    </MagicCard>
   );
 };
 
 const Approach = () => {
   return (
     <section id="approach" className="relative py-section overflow-hidden">
-      {/* Dot grid background */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{ backgroundImage: DOT_BG, backgroundSize: "20px 20px" }}
+      {/* Flickering dot grid background */}
+      <FlickeringGrid
+        squareSize={3}
+        gridGap={5}
+        flickerChance={0.25}
+        color="rgba(168, 255, 46, 0.2)"
+        maxOpacity={0.4}
+        className="pointer-events-none"
       />
 
       {/* Ambient glow blobs */}
       <div
-        className="absolute top-10 left-1/4 w-80 h-80 rounded-full blur-[120px] pointer-events-none"
-        style={{ backgroundColor: "rgba(168,255,46,0.06)" }}
+        className="absolute top-10 left-1/4 w-72 h-72 rounded-full blur-[120px] pointer-events-none"
+        style={{ backgroundColor: "rgba(168,255,46,0.05)" }}
       />
       <div
-        className="absolute bottom-10 right-1/4 w-72 h-72 rounded-full blur-[120px] pointer-events-none"
-        style={{ backgroundColor: "rgba(56,189,248,0.05)" }}
+        className="absolute bottom-10 right-1/4 w-64 h-64 rounded-full blur-[120px] pointer-events-none"
+        style={{ backgroundColor: "rgba(56,189,248,0.04)" }}
       />
 
       <div className="max-w-6xl mx-auto px-4 relative z-10">
@@ -207,17 +188,19 @@ const Approach = () => {
         </motion.p>
 
         {/* Cards */}
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-3 gap-6"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-40px" }}
-        >
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {engineeringApproach.map((item, idx) => (
-            <ApproachCard key={idx} item={item} index={idx} />
+            <motion.div
+              key={idx}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-40px" }}
+              variants={getCardVariant(idx)}
+            >
+              <ApproachCard item={item} index={idx} />
+            </motion.div>
           ))}
-        </motion.div>
+        </div>
 
         {/* Bottom meta strip */}
         <motion.div
@@ -225,7 +208,7 @@ const Approach = () => {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.6 }}
+          transition={{ delay: 0.5 }}
         >
           {[
             { color: "#A8FF2E", label: "Evidence-first mindset" },
@@ -235,7 +218,10 @@ const Approach = () => {
             <span key={i} className="flex items-center gap-2">
               <span
                 className="w-1.5 h-1.5 rounded-full inline-block"
-                style={{ backgroundColor: tag.color, boxShadow: `0 0 6px ${tag.color}` }}
+                style={{
+                  backgroundColor: tag.color,
+                  boxShadow: `0 0 6px ${tag.color}`,
+                }}
               />
               {tag.label}
               {i < 2 && <span className="text-border-subtle">·</span>}

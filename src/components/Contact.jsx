@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from "motion/react";
 import { useState } from 'react';
 import { ArrowUpRight, Mail, Phone, Link2, GitFork } from 'lucide-react';
 import { SectionHeading } from './SectionHeading';

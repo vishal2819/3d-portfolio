@@ -1,5 +1,5 @@
 import { ArrowUpRight, Download } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { RESUME_URL } from "../constants";
 
 const Hero = () => {
