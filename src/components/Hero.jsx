@@ -1,132 +1,220 @@
-// import { ComputersCanvas } from "./canvas";
-import { motion } from "framer-motion";
-import { styles } from "../styles";
-import { RESUME_URL } from "../utils/constants";
-import TypingAnimation from "./TypingAnimation";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useRef, useEffect, useState } from "react";
+import { ArrowUpRight, Download, MapPin, Mail, Phone } from "lucide-react";
+import { profile, RESUME_URL } from "../constants";
+import { FlickeringGrid } from "./magicui/flickering-grid";
 
-const heroFocusAreas = [
-  "Agentic AI copilots for product teams",
-  "Cloud + database engineering across AWS, Azure, Supabase",
-  "Bhilai, Chhattisgarh based CTO for remote-first startups"
+// Floating tech badge data
+const TECH_BADGES = [
+  "React", "TypeScript", "Node.js", "AWS", "Kubernetes",
+  "PostgreSQL", "Redis", "RabbitMQ", "Docker", "Next.js",
 ];
 
+const HERO_STAGGER = {
+  hidden: { opacity: 0, y: 24 },
+  show: (i) => ({
+    opacity: 1,
+    y: 0,
+    transition: { delay: i * 0.08, duration: 0.5, ease: "easeOut" },
+  }),
+};
+
 const Hero = () => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const translateY = useTransform(scrollYProgress, [0, 0.6], [0, 80]);
+  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => setMounted(true), []);
+
   return (
-    <section className="relative w-full h-screen mx-auto bg-gradient-to-br from-primary via-black-100 to-black-200">
-      <div
-        className={`${styles.paddingX} absolute inset-0 top-[120px] max-w-7xl mx-auto flex flex-row items-start gap-5`}
+    <section
+      id="top"
+      ref={ref}
+      className="relative min-h-[100dvh] flex flex-col justify-center overflow-hidden pb-24"
+    >
+      {/* Flickering grid background */}
+      <FlickeringGrid
+        squareSize={3}
+        gridGap={5}
+        color="rgba(168, 255, 46, 0.12)"
+        maxOpacity={0.35}
+        className="pointer-events-none"
+      />
+
+      {/* Ambient glow */}
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-accent/5 blur-[160px] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-sky-500/5 blur-[120px] pointer-events-none" />
+
+      {/* Horizontal marquee strip */}
+      <motion.div
+        className="absolute top-28 left-0 right-0 overflow-hidden opacity-40 pointer-events-none"
+        style={{ y: translateY }}
       >
-        <div className="flex flex-col justify-center     items-center mt-5">
-          <div className="w-5 h-5 rounded-full bg-[#915eff]" />
-          <div className="w-1 sm:h-80 h-40 violet-gradient" />
-        </div>
-        <div>
-          <motion.h1 
-            className={`${styles.heroHeadText} text-white`}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            Hi, I'm <span className="text-[#915eff]">Vishal</span>
-          </motion.h1>
-          
-          <div className={`${styles.heroSubText} mt-2 text-white-100 min-h-[80px] flex items-center`}>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.8 }}
-              className="flex flex-col sm:flex-row sm:items-center gap-2"
+        <Marquee items={TECH_BADGES} speed={50} />
+      </motion.div>
+
+      <div className="max-w-viewport mx-auto px-6 md:px-10 w-full relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 items-end pt-16">
+          {/* Left — editorial typography block */}
+          <div>
+            <motion.p
+              custom={0}
+              initial="hidden"
+              animate={mounted ? "show" : "hidden"}
+              variants={HERO_STAGGER}
+              className="font-mono text-caption text-text-muted uppercase tracking-widest mb-6 flex items-center gap-3"
             >
-              <span>I'm a</span>
-              <TypingAnimation
-                texts={[
-                  "Full Stack Developer",
-                  "CTO & Tech Leader", 
-                  "AI/ML Engineer",
-                  "React Native Developer",
-                  "Platform Engineer"
-                ]}
-                typingSpeed={80}
-                deletingSpeed={40}
-                pauseTime={2500}
-                className="text-[#915eff] font-bold"
-                cursorClassName="text-[#915eff]"
-              />
+              <span className="w-8 h-px bg-border-subtle inline-block" />
+              Senior Full-Stack AI Engineer · Bhilai, India
+            </motion.p>
+
+            <motion.h1
+              custom={1}
+              initial="hidden"
+              animate={mounted ? "show" : "hidden"}
+              variants={HERO_STAGGER}
+              className="font-display font-extrabold text-display-xl md:text-display-lg leading-[0.95] tracking-tight text-paper mb-8"
+            >
+              Building systems
+              <br />
+              that{" "}
+              <span className="text-accent">scale</span>
+              <br />
+              to millions.
+            </motion.h1>
+
+            <motion.p
+              custom={2}
+              initial="hidden"
+              animate={mounted ? "show" : "hidden"}
+              variants={HERO_STAGGER}
+              className="text-body-lg text-text-secondary max-w-md leading-relaxed mb-10"
+            >
+              5+ years shipping production-grade infrastructure: cloud-native platforms,
+              AI pipelines, and microservices handling 50k+ requests daily with 99.9% uptime.
+            </motion.p>
+
+            <motion.div
+              custom={3}
+              initial="hidden"
+              animate={mounted ? "show" : "hidden"}
+              variants={HERO_STAGGER}
+              className="flex flex-wrap gap-4"
+            >
+              <a
+                href={RESUME_URL}
+                download
+                className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-ink font-semibold text-sm rounded-xl hover:bg-accent-hover transition-colors focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-ink"
+              >
+                <Download className="h-4 w-4" />
+                Download CV
+              </a>
+              <button
+                onClick={() => document.getElementById("work")?.scrollIntoView({ behavior: "smooth" })}
+                className="inline-flex items-center gap-2 px-6 py-3 border border-border-default text-paper font-medium text-sm rounded-xl hover:border-accent/50 hover:text-accent transition-colors focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-ink"
+              >
+                View Work
+                <ArrowUpRight className="h-4 w-4" />
+              </button>
             </motion.div>
           </div>
-          
-          <motion.p 
-            className={`${styles.heroSubText} mt-4 text-white-100 text-sm opacity-90`}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.2 }}
+
+          {/* Right — contact cards */}
+          <motion.div
+            custom={4}
+            initial="hidden"
+            animate={mounted ? "show" : "hidden"}
+            variants={HERO_STAGGER}
+            className="space-y-3 mb-4"
           >
-            Bhilai (Chhattisgarh) based AI cloud developer delivering generative apps, agentic models, and database-driven platforms for venture-backed teams across India, APAC, and remote US startups.
-          </motion.p>
-          <motion.ul
-            className="mt-4 grid gap-2 text-[14px] text-white-100"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.4 }}
-            aria-label="Core AI cloud skills and focus areas"
-          >
-            {heroFocusAreas.map((item) => (
-              <li key={item} className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-[#915eff]" />
-                <span>{item}</span>
-              </li>
+            {[
+              { icon: Mail, label: "Email", value: profile.email, href: `mailto:${profile.email}` },
+              { icon: Phone, label: "Phone", value: profile.phone, href: profile.phoneHref },
+              { icon: MapPin, label: "Location", value: profile.location, href: null },
+            ].map((item, i) => (
+              <ContactRow key={i} item={item} delay={0.4 + i * 0.06} />
             ))}
-          </motion.ul>
-          <motion.div 
-            className="mt-6 flex flex-col sm:flex-row gap-4 w-full sm:w-auto"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.6 }}
-          >
-            <a
-              href={RESUME_URL}
-              download="Vishal_Ramteke_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-[#915eff] hover:bg-[#7c4dff] text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300 flex items-center justify-center gap-2 w-full sm:w-auto"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-              Download Resume
-            </a>
-            <a
-              href="#contact"
-              className="border-2 border-[#915eff] text-[#915eff] hover:bg-[#915eff] hover:text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300 flex items-center justify-center w-full sm:w-auto"
-            >
-              Get In Touch
-            </a>
+
+            <div className="pt-4 flex gap-3">
+              <SocialLink href={profile.github} label="GitHub" />
+              <SocialLink href={profile.linkedin} label="LinkedIn" />
+            </div>
           </motion.div>
         </div>
       </div>
-      {/* <ComputersCanvas /> */}
 
-      <div className="absolute xs:bottom-10 bottom-32 w-full flex justify-center items-center">
-          <a href="#about">
-            <div className="w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2">
-              <motion.div
-              animate = 
-                {{
-                y : [0,24,0]
-                }}
-                transition = {{
-                  duration : 1.5,
-                  repeat : Infinity,
-                  repeatType : "loop",
-                }}
-                className = "w-3 h-3 rounded-full bg-secondary mb-1"
-               />
-            </div>
-          </a>
-        </div>
-
+      {/* Bottom line */}
+      <motion.div
+        className="absolute bottom-8 left-6 right-6 flex items-center justify-between text-caption text-text-muted/50"
+        style={{ opacity }}
+      >
+        <span>( 00 / 06 ) Introduction</span>
+        <span className="hidden sm:inline">Scroll to explore ↓</span>
+      </motion.div>
     </section>
   );
 };
+
+/* ── Sub-components ─────────────────── */
+
+function Marquee({ items, speed = 40 }) {
+  return (
+    <motion.div
+      className="flex gap-8"
+      animate={{ x: ["0%", "-50%"] }}
+      transition={{ duration: speed, repeat: Infinity, ease: "linear" }}
+    >
+      {[...items, ...items].map((item, i) => (
+        <span key={i} className="font-mono text-caption text-text-muted whitespace-nowrap select-none">
+          {item}
+          <span className="mx-4 text-accent/30">·</span>
+        </span>
+      ))}
+    </motion.div>
+  );
+}
+
+function ContactRow({ item, delay }) {
+  const Icon = item.icon;
+  return (
+    <motion.a
+      href={item.href ?? undefined}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="block rounded-xl border border-border-subtle bg-ink-elevated/50 px-5 py-4 hover:border-border-default transition-colors group"
+      initial={{ opacity: 0, x: 20 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ delay, duration: 0.4 }}
+    >
+      <div className="flex items-center gap-4">
+        <span className="w-9 h-9 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center text-accent group-hover:bg-accent/20 transition-colors">
+          <Icon className="h-4 w-4" />
+        </span>
+        <div className="flex-1 min-w-0">
+          <p className="font-mono text-caption text-text-muted uppercase tracking-wide">{item.label}</p>
+          <p className="text-paper text-sm truncate">{item.value}</p>
+        </div>
+        {item.href && (
+          <ArrowUpRight className="h-4 w-4 text-text-muted opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+        )}
+      </div>
+    </motion.a>
+  );
+}
+
+function SocialLink({ href, label }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="px-4 py-2 rounded-lg border border-border-subtle text-text-muted text-sm hover:border-accent/40 hover:text-accent transition-colors"
+    >
+      {label}
+    </a>
+  );
+}
 
 export default Hero;
