@@ -114,8 +114,8 @@ const Approach = () => {
         className="pointer-events-none"
       />
 
-      <div className="absolute top-10 left-1/4 w-72 h-72 rounded-full blur-[120px] pointer-events-none" style={{ backgroundColor: "rgba(168,255,46,0.05)" }} />
-      <div className="absolute bottom-10 right-1/4 w-64 h-64 rounded-full blur-[120px] pointer-events-none" style={{ backgroundColor: "rgba(56,189,248,0.04)" }} />
+      <div className="absolute top-10 left-1/4 w-[120px] h-[120px] rounded-full blur-[80px] pointer-events-none hidden sm:block sm:w-72 sm:h-72 sm:blur-[120px]" style={{ backgroundColor: "rgba(168,255,46,0.05)" }} />
+      <div className="absolute bottom-10 right-1/4 w-[80px] h-[80px] rounded-full blur-[60px] pointer-events-none hidden sm:block sm:w-64 sm:h-64 sm:blur-[120px]" style={{ backgroundColor: "rgba(56,189,248,0.04)" }} />
 
       <div className="max-w-6xl mx-auto px-4 relative z-10">
         <SectionHeading title="Approach" number="05" />

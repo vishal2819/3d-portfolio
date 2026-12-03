@@ -54,7 +54,7 @@ const Navbar = () => {
       <ScrollProgress />
 
       <div className="max-w-viewport mx-auto px-6 md:px-10">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-16 flex-wrap md:nowrap gap-4">
           {/* Logo */}
           <button
             onClick={() => handleNav("top")}
@@ -65,14 +65,14 @@ const Navbar = () => {
           </button>
 
           {/* Desktop links */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden md:flex items-center gap-2 md:gap-3">
             {navLinks.map((link) => {
               const isActive = active === link.id;
               return (
                 <button
                   key={link.id}
                   onClick={() => handleNav(link.id)}
-                  className={`relative px-3 py-2 rounded-lg text-sm font-mono transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                  className={`relative px-2 md:px-3 py-2 text-xs md:text-sm font-mono transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                     isActive ? "text-accent" : "text-text-muted hover:text-paper"
                   }`}
                   aria-current={isActive ? "true" : undefined}
@@ -92,7 +92,7 @@ const Navbar = () => {
             <a
               href={RESUME_URL}
               download
-              className="ml-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-accent/10 border border-accent/30 text-accent text-sm font-medium hover:bg-accent/20 transition-colors"
+              className="ml-2 md:ml-4 inline-flex items-center gap-2 px-3 md:px-4 py-2 rounded-xl bg-accent/10 border border-accent/30 text-accent text-xs md:text-sm font-medium hover:bg-accent/20 transition-colors"
             >
               CV
               <ChevronDown className="h-3.5 w-3.5" />

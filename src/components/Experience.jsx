@@ -6,7 +6,7 @@ import { experiences, earlierExperience } from "../constants";
 import { FlickeringGrid } from "./magicui/flickering-grid";
 
 const TimelineDot = ({ active }) => (
-  <span className="absolute -left-[29px] top-1.5 w-3 h-3 rounded-full border-2 transition-all duration-300" style={{
+  <span className="absolute left-[2px] top-1.5 w-3 h-3 rounded-full border-2 transition-all duration-300" style={{
     borderColor: active ? "#A8FF2E" : "#2A2A3A",
     backgroundColor: active ? "rgba(168,255,46,0.3)" : "transparent",
   }} />
@@ -27,7 +27,7 @@ const ExpRow = ({ exp, index, visible, total }) => {
       <TimelineDot active={hovered} />
       {/* Vertical line */}
       {index < total - 1 && (
-        <div className="absolute left-[4px] top-8 bottom-[-12px] w-px bg-border-subtle group-hover:bg-accent/20 transition-colors" />
+        <div className="absolute left-[8px] top-8 bottom-[-12px] w-px bg-border-subtle group-hover:bg-accent/20 transition-colors" />
       )}
 
       <div className={`rounded-xl border transition-all duration-300 ${

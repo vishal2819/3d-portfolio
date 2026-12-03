@@ -2,7 +2,7 @@ import { About, Contact, Experience, Footer, Hero, Feedbacks, Navbar, Tech, Work
 
 const App = () => {
   return (
-    <div className="bg-ink min-h-screen">
+    <div className="bg-ink min-h-screen overflow-x-hidden">
       <Navbar />
       <main>
         <Hero />

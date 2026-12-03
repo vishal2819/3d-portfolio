@@ -44,12 +44,12 @@ const Hero = () => {
       />
 
       {/* Ambient glow */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-accent/5 blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-sky-500/5 blur-[120px] pointer-events-none" />
+      <div className="absolute top-0 right-0 w-[200px] h-[200px] rounded-full bg-accent/5 blur-[120px] pointer-events-none sm:w-[300px] sm:h-[300px] md:w-[600px] md:h-[600px]" />
+      <div className="absolute bottom-0 left-0 w-[120px] h-[120px] rounded-full bg-sky-500/5 blur-[80px] pointer-events-none sm:w-[200px] sm:h-[200px] md:w-[400px] md:h-[400px]" />
 
       {/* Horizontal marquee strip */}
       <motion.div
-        className="absolute top-28 left-0 right-0 overflow-hidden opacity-40 pointer-events-none"
+        className="absolute top-28 left-0 right-0 overflow-hidden opacity-40 pointer-events-none hidden sm:block"
         style={{ y: translateY }}
       >
         <Marquee items={TECH_BADGES} speed={50} />

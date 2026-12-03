@@ -37,7 +37,7 @@ const About = () => {
 
       <div className="max-w-viewport mx-auto px-6 md:px-10 relative z-10">
         {/* Decorative image block */}
-        <div className="absolute top-0 right-0 w-[40%] max-w-xs h-64 rounded-2xl overflow-hidden opacity-20 pointer-events-none">
+        <div className="absolute top-0 right-0 w-[40%] max-w-xs h-64 rounded-2xl overflow-hidden opacity-20 pointer-events-none sm:w-[30%] xs:w-[35%]">
           <div
             className="w-full h-full"
             style={{

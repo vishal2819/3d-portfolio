@@ -19,7 +19,7 @@ const ACCENT_PALETTE = [
 
 const DetailRow = ({ label, tags }) => (
   <div className="py-3 border-t border-border-subtle/50 flex items-baseline gap-4">
-    <span className="font-mono text-caption text-text-muted w-24 shrink-0">{label}</span>
+    <span className="font-mono text-caption text-text-muted w-[72px] shrink-0">{label}</span>
     <div className="flex flex-wrap gap-1.5">
       {tags.map((t) => (
         <span key={t} className="text-xs font-mono text-text-secondary bg-ink border border-border-subtle rounded px-2 py-0.5">
